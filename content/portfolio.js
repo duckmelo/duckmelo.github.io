@@ -6,11 +6,6 @@ export const profile = {
     '计算机技术硕士。有游戏系统策划和互联网产品经验，关注玩法循环、成长与数值、社交体验，以及产品从设计到上线的过程。',
     '近期用 AI 制作游戏、微信小游戏和视频，也独立搭建了 AI 游戏工作台，用于从概念讨论推进到试玩验证。',
   ],
-  strengths: [
-    { title: '游戏系统与数值', text: '牌组构筑、阵容搭配、资源约束和玩家反馈。', href: '#work-game' },
-    { title: 'AI 产品与交互', text: '阶段对话、执行授权、异步任务与结果验收。', href: '#work-tool' },
-    { title: '原型开发与发布', text: '从可玩 Demo 到 Steam、H5 和模组发布。', href: '#project-0' },
-  ],
   email: 'demo310451359@163.com',
   bilibili: { label: 'B 站 · 特斯推', href: 'https://space.bilibili.com/481916569' },
   github: { label: 'GitHub', href: 'https://github.com/duckmelo' },
@@ -49,62 +44,13 @@ export const profile = {
 };
 
 export const categories = [
-  { id: 'game', label: '游戏设计', description: '独立游戏、玩法原型与模组，涵盖牌组构筑、模拟与潜行。' },
-  { id: 'tool', label: 'AI 产品与工具', description: '面向创作者的工作流工具，从构思和执行到验证与迭代。' },
-  { id: 'video', label: 'AIGC 影像', description: '从分镜、AI 素材生成到剪辑的短片。' },
+  { id: 'tool', label: 'AI 工具' },
+  { id: 'game', label: '游戏' },
+  { id: 'video', label: '视频' },
   { id: 'article', label: '文章' },
 ];
 
-export const reel = [
-  {
-    workId: 'project-nbajoker',
-    label: '游戏系统设计',
-    title: '选秀、羁绊与工资帽',
-    subtitle: 'NBAJoker · 《小丑牌》篮球模组',
-    text: '150 张球员牌，让首发搭配和超帽成本影响牌局策略。',
-    seconds: 4,
-    clip: 'assets/nbajoker-reel.webm',
-  },
-  {
-    workId: 'project-ai-workbench',
-    label: 'AI 产品设计',
-    title: 'AI 拟方案，用户确认执行',
-    subtitle: 'AI 游戏工作台',
-    text: '把阶段对话、文件改动授权和试玩复测放进同一个工作区。',
-    seconds: 4,
-  },
-  {
-    workId: 'project-0',
-    label: '独立开发与发布',
-    title: '从玩法设计做到 Steam 上架',
-    subtitle: '怪谈牌 · 牌组构筑 Roguelite',
-    text: '从九张手牌分三组的核心玩法，做到可玩的 Demo。',
-    seconds: 4,
-    image: { src: 'assets/taboos-game.webp', alt: '怪谈牌的实际游戏画面' },
-  },
-  {
-    label: '职业经历',
-    title: '从 AI 导购到游戏系统',
-    subtitle: '阿里巴巴 · 腾讯 · 叠纸 · 网易',
-    text: '经历覆盖购物决策辅助、组队回流和角色玩法。',
-    seconds: 5,
-    href: '#about',
-    evidence: [
-      '阿里巴巴 · 商详 AI 导购 TAO Q 已上线',
-      '腾讯 AOV · AI 邀请组队与玩家回流',
-      '叠纸 无限暖暖 · 角色技能与环境玩法',
-    ],
-    tone: '#658F83',
-  },
-  {
-    workId: 'video-cartoon-live-action',
-    label: 'AIGC 视频',
-    title: '用换台串起动画世界',
-    subtitle: '童年动漫真人版',
-    text: '从分镜、AI 画面生成到剪辑，发布完整短片。',
-    seconds: 4,
-  },
-];
+export const featured = ['project-nbajoker', 'project-ai-workbench', 'project-0', 'video-cartoon-live-action'];
 
 export const works = [
   {

@@ -3,20 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="严伟铭的作品与职业经历，涵盖游戏系统设计、AI 产品、独立开发与 AIGC 影像。">
-  <meta name="theme-color" content="#f5f1ea">
-  <title>严伟铭｜作品与经历</title>
-  <link rel="stylesheet" href="./style.css?v=reel-20261210">
-  <script type="module" src="./scripts/portfolio.js?v=reel-20261210"></script>
+  <meta name="description" content="严伟铭的个人作品集。产品经理与游戏系统策划，作品包括 NBAJoker、AI 游戏工作台、《怪谈牌》和 AIGC 影像。">
+  <meta name="theme-color" content="#090911">
+  <title>严伟铭｜产品设计与游戏系统</title>
+  <link rel="preload" href="./assets/ywm-sculpture.webp" as="image">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./scripts/portfolio.js"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">跳到内容</a>
   <header class="site-header">
     <div class="layout header-layout">
-      <a class="brand" href="#top">严伟铭</a>
+      <a class="brand" href="#top" aria-label="严伟铭，回到首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>严伟铭</span>
+      </a>
       <nav aria-label="主导航">
-        <a href="#showreel">放映</a>
-        <a href="#strengths">专长</a>
+        <a href="#showreel">精选</a>
         <a href="#works">作品</a>
         <a href="#about">经历</a>
       </nav>
@@ -25,49 +28,46 @@
   </header>
 
   <main id="main">
-    <section class="showreel layout" id="showreel" aria-labelledby="reel-heading">
-      <div class="reel-heading">
-        <div>
-          <p class="profile-role" id="profile-role">产品经理 · 游戏系统策划</p>
-          <h1 id="reel-heading">作品与经历</h1>
-        </div>
-        <a class="cross-link" href="#works">浏览完整作品 <span aria-hidden="true">↘</span></a>
-      </div>
-      <div class="reel-frame">
-        <div class="reel-screen">
-          <div class="reel-chapters" id="reel-chapters"></div>
-          <noscript>
-            <img src="./assets/nbajoker-cover.webp" alt="NBAJoker 的球员小丑牌选秀画面">
-            <a class="reel-fallback" href="#works">浏览完整作品 ↓</a>
-          </noscript>
-        </div>
-        <div class="reel-controls">
-          <div class="reel-transport" role="group" aria-label="播放控制">
-            <button type="button" class="reel-prev" aria-label="上一幕" title="上一幕">‹</button>
-            <button type="button" class="reel-play"><span class="reel-play-label">播放</span></button>
-            <button type="button" class="reel-next" aria-label="下一幕" title="下一幕">›</button>
+    <section class="premiere" id="premiere" aria-labelledby="premiere-title">
+      <div class="premiere-floor" aria-hidden="true"></div>
+      <div class="premiere-orbit" aria-hidden="true"></div>
+      <div class="premiere-stage layout">
+        <div class="premiere-copy">
+          <p class="intro-role" id="profile-role">产品经理 · 游戏系统策划</p>
+          <h1 id="premiere-title">严伟铭</h1>
+          <p class="intro-paragraph" id="profile-intro">我做 AI 产品与游戏系统设计，也把想法做成可运行的工具和可玩的原型。</p>
+          <div class="premiere-actions">
+            <a class="button button-primary" href="#showreel">开始放映 <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#works">全部作品 <span aria-hidden="true">↘</span></a>
           </div>
-          <div class="reel-dots" id="reel-dots" role="group" aria-label="放映章节"></div>
+        </div>
+        <img class="premiere-object" src="./assets/ywm-sculpture.webp" alt="" width="1070" height="1070" fetchpriority="high">
+      </div>
+      <div class="premiere-foot layout">
+        <a href="#about">阿里巴巴 · 腾讯 · 叠纸 · 网易</a>
+        <a href="#showreel">下滑播放 <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="showreel" id="showreel" aria-label="精选作品放映">
+      <div class="reel-sticky">
+        <div class="reel-chapters" id="reel-chapters"></div>
+        <div class="reel-controls layout">
           <div class="reel-position" aria-hidden="true"><span id="reel-current">01</span><span>/</span><span id="reel-total"></span></div>
+          <div class="reel-dots" id="reel-dots" role="group" aria-label="切换放映章节"></div>
+          <button type="button" class="reel-next">下一幕 <span aria-hidden="true">↓</span></button>
           <div class="reel-progress" aria-hidden="true"><span></span></div>
         </div>
+        <noscript><a class="reel-fallback" href="#works">查看全部作品 ↓</a></noscript>
       </div>
     </section>
 
-    <section class="strengths layout" id="strengths" aria-labelledby="strengths-title">
-      <div class="section-heading">
-        <h2 id="strengths-title">擅长方向</h2>
-      </div>
-      <div id="strengths-list" class="strengths-list"></div>
-    </section>
-
-    <section class="works-section" id="works" aria-labelledby="works-title">
-      <div class="layout">
-        <div class="section-heading">
-          <h2 id="works-title">全部作品</h2>
-          <nav id="category-nav" class="category-nav" aria-label="作品分类"></nav>
-        </div>
-        <div id="works-list"></div>
+    <section class="archive layout" id="works" aria-labelledby="works-title">
+      <h2 id="works-title">全部作品</h2>
+      <details id="work-index" class="work-index" open>
+        <summary class="index-toggle"><span>打开作品目录</span><span aria-hidden="true">+</span></summary>
+        <div class="filter" id="works-filter" role="group" aria-label="按类型筛选作品"></div>
+        <div class="works-list" id="works-list"></div>
         <noscript>
           <ul class="fallback-links">
             <li><a href="https://thunderstore.io/c/balatro/p/FirstFive/NBAJoker/">NBAJoker · Thunderstore</a></li>
@@ -79,13 +79,22 @@
             <li><a href="https://www.bilibili.com/video/BV1XEWg6VE7B/">童年动漫真人版 · B 站</a></li>
           </ul>
         </noscript>
+      </details>
+    </section>
+
+    <section class="video-section" id="aigc" aria-labelledby="video-title">
+      <div class="layout">
+        <div class="section-heading">
+          <h2 id="video-title">AIGC 影像</h2>
+          <a class="text-link" href="https://space.bilibili.com/481916569" target="_blank" rel="noopener noreferrer">B 站 · 特斯推 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div id="video-feature"></div>
       </div>
     </section>
 
     <section class="about layout" id="about" aria-labelledby="about-title">
       <div class="about-bio">
-        <h2 id="about-title">职业经历</h2>
-        <p id="profile-intro">我做 AI 产品与游戏系统设计，也把想法做成可运行的工具和可玩的原型。</p>
+        <h2 id="about-title">工作经历</h2>
         <div id="bio"></div>
       </div>
       <ol class="timeline" id="experience" aria-label="职业和教育经历"></ol>
