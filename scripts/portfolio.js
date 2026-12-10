@@ -1,4 +1,4 @@
-import { profile, categories, featured, works } from "../content/portfolio.js";
+import { profile, categories, reel, works } from "../content/portfolio.js";
 import { initShowreel } from "./showreel.js";
 
 const worksById = new Map(works.map((work) => [work.id, work]));
@@ -52,62 +52,103 @@ function actionLinks(actions, className) {
   return links;
 }
 
+function syncReelClips(root, clips) {
+  if (!clips.length) return;
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  function sync() {
+    for (const { chapter, video } of clips) {
+      const active = chapter.classList.contains("is-active");
+      const playing = active && root.dataset.playing === "true" && !motion.matches;
+      if (playing) {
+        if (video.paused && !video.ended) video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+      if (!active) {
+        video.classList.remove("is-playing");
+        if (video.currentTime > 0) video.currentTime = 0;
+      }
+    }
+  }
+
+  const observer = new MutationObserver(sync);
+  observer.observe(root, { attributes: true, attributeFilter: ["data-playing"] });
+  for (const { chapter } of clips) {
+    observer.observe(chapter, { attributes: true, attributeFilter: ["class"] });
+  }
+  motion.addEventListener("change", sync);
+  sync();
+}
+
 function renderReel() {
   const root = document.getElementById("showreel");
   const stage = document.getElementById("reel-chapters");
   const controls = document.getElementById("reel-dots");
-  const selections = featured.map((id) => worksById.get(id)).filter(Boolean);
-  if (!root || !stage || !controls || !selections.length) {
-    if (root) root.hidden = true;
-    return;
-  }
+  if (!root || !stage || !controls || !reel.length) return;
 
-  root.style.setProperty("--count", selections.length);
   const chapters = [];
   const buttons = [];
+  const clips = [];
 
-  selections.forEach((work, index) => {
-    const chapter = element("article", "reel-chapter");
+  reel.forEach((scene, index) => {
+    const work = worksById.get(scene.workId);
+    const image = scene.image ?? work?.hero ?? work?.cover;
+    const chapter = element("article", image ? "reel-chapter" : "reel-chapter reel-career");
     const titleId = "reel-title-" + index;
     chapter.id = "reel-chapter-" + index;
-    chapter.dataset.index = String(index);
+    chapter.dataset.seconds = String(scene.seconds ?? 4);
     chapter.setAttribute("aria-labelledby", titleId);
     chapter.inert = index !== 0;
-    if (index === 0) chapter.classList.add("is-active");
+    chapter.classList.toggle("is-active", index === 0);
     chapter.setAttribute("aria-hidden", String(index !== 0));
-    if (/^#[0-9a-f]{6}$/i.test(work.tone ?? "")) {
-      chapter.style.setProperty("--tone", work.tone);
-    }
+    const tone = scene.tone ?? work?.tone;
+    if (/^#[0-9a-f]{6}$/i.test(tone ?? "")) chapter.style.setProperty("--tone", tone);
 
-    const flare = element("div", "reel-flare");
-    const image = work.hero ?? work.cover;
-    const medium = image ?? { src: "assets/ywm-sculpture.webp", alt: "" };
-    const visual = element("div", image ? "reel-visual" : "reel-visual is-artifact");
-    visual.append(imageFor(medium, "reel-media", "eager"));
-    chapter.append(flare);
     if (image) {
       const backdrop = imageFor({ ...image, alt: "" }, "reel-backdrop", "eager");
       backdrop.setAttribute("aria-hidden", "true");
-      chapter.append(backdrop);
+      const photo = element("div", "reel-photo");
+      const still = imageFor(image, "reel-image", "eager");
+      if (index === 0) still.fetchPriority = "high";
+      photo.append(still);
+      const clipUrl = parseUrl(scene.clip);
+      if (clipUrl && webProtocols.has(clipUrl.protocol)) {
+        const video = element("video", "reel-clip");
+        video.src = clipUrl.href;
+        video.muted = true;
+        video.playsInline = true;
+        video.preload = "metadata";
+        video.tabIndex = -1;
+        video.setAttribute("aria-hidden", "true");
+        video.addEventListener("playing", () => video.classList.add("is-playing"));
+        photo.append(video);
+        clips.push({ chapter, video });
+      }
+      chapter.append(backdrop, photo);
     }
-    chapter.append(visual);
+    if (scene.evidence?.length) {
+      const evidence = element("ul", "reel-evidence");
+      evidence.append(...scene.evidence.map((line) => element("li", "", line)));
+      chapter.append(evidence);
+    }
 
-    const copy = element("div", "reel-copy layout");
-    const title = element("h2", "reel-title", work.title);
+    const copy = element("div", "reel-copy");
+    const title = element("h2", "reel-title", scene.title);
     title.id = titleId;
-    const link = linkTo("#" + work.id, "button reel-link", "查看作品 ↘");
-    const categoryLabel = categories.find(({ id }) => id === work.category)?.label;
     copy.append(
-      element("p", "reel-kicker", [categoryLabel, work.status].filter(Boolean).join(" / ")),
+      element("p", "reel-kicker", scene.label),
       title,
-      element("p", "reel-subtitle", work.tagline ?? work.subtitle),
-      element("p", "reel-summary", work.summary),
-      link,
+      element("p", "reel-subtitle", scene.subtitle),
+      element("p", "reel-description", scene.text),
     );
+    const href = scene.href ?? (work ? "#" + work.id : null);
+    const link = linkTo(href, "reel-link", work ? "查看案例 ↘" : "查看经历 ↘");
+    if (link) copy.append(link);
     chapter.append(copy);
     chapters.push(chapter);
 
-    const button = element("button", "reel-dot", work.title);
+    const button = element("button", "reel-dot", scene.label);
     button.type = "button";
     button.setAttribute("aria-controls", chapter.id);
     button.setAttribute("aria-pressed", String(index === 0));
@@ -117,65 +158,47 @@ function renderReel() {
   stage.replaceChildren(...chapters);
   controls.replaceChildren(...buttons);
   initShowreel(root);
+  syncReelClips(root, clips);
 }
 
-function initPremiere() {
-  const premiere = document.getElementById("premiere");
-  if (!premiere) return;
-  const motion = matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)");
-  let nextFrame = 0;
-  let x = 0;
-  let y = 0;
-
-  function applyDrift() {
-    nextFrame = 0;
-    premiere.style.setProperty("--hero-x", x.toFixed(3));
-    premiere.style.setProperty("--hero-y", y.toFixed(3));
-  }
-
-  function queueDrift() {
-    if (!nextFrame) nextFrame = requestAnimationFrame(applyDrift);
-  }
-
-  function reset() {
-    x = 0;
-    y = 0;
-    queueDrift();
-  }
-
-  premiere.addEventListener("pointermove", (event) => {
-    if (!motion.matches || event.pointerType === "touch") return;
-    const bounds = premiere.getBoundingClientRect();
-    x = (event.clientX - bounds.left) / bounds.width * 2 - 1;
-    y = (event.clientY - bounds.top) / bounds.height * 2 - 1;
-    queueDrift();
-  }, { passive: true });
-  premiere.addEventListener("pointerleave", reset);
-  motion.addEventListener("change", reset);
+function renderStrengths() {
+  const container = document.getElementById("strengths-list");
+  if (!container || !profile.strengths) return;
+  const strengths = profile.strengths.map((strength) => {
+    const card = linkTo(strength.href, "strength") ?? element("article", "strength");
+    card.append(element("h3", "", strength.title), element("p", "", strength.text));
+    return card;
+  });
+  container.replaceChildren(...strengths);
 }
 
-function createWork(work) {
-  const item = element("article", "work-item");
+function createWork(work, lead) {
+  const item = element("article", lead ? "work-item work-lead" : "work-item");
   const details = element("details", "work-details");
   details.id = work.id;
 
   const summary = element("summary", "work-summary");
   const heading = element("span", "work-heading");
-  heading.append(element("strong", "", work.title), element("span", "", work.subtitle));
+  heading.append(
+    element("strong", "", work.title),
+    element("span", "work-subtitle", work.subtitle),
+    element("span", "work-description-summary", work.summary),
+  );
   const expand = element("span", "work-expand", "+");
   expand.setAttribute("aria-hidden", "true");
   const thumbnail = work.cover ? imageFor(work.cover, "work-thumb") : element("span", "work-fallback");
-  summary.append(thumbnail, heading, element("span", "work-status", work.status), expand);
+  const aside = element("span", "work-aside");
+  aside.append(element("span", "work-status", work.status), expand);
+  summary.append(thumbnail, heading, aside);
 
   const body = element("div", "work-body");
   const description = element("div", "work-description");
-  description.append(element("p", "", work.summary));
   if (work.detail?.lead) description.append(element("p", "", work.detail.lead));
   if (work.detail?.sections?.length) {
     const sections = element("div", "work-sections");
     for (const content of work.detail.sections) {
       const section = element("section");
-      section.append(element("h3", "", content.title), element("p", "", content.text));
+      section.append(element("h4", "", content.title), element("p", "", content.text));
       sections.append(section);
     }
     description.append(sections);
@@ -208,64 +231,59 @@ function createWork(work) {
 
   details.append(summary, body);
   item.append(details);
-  return { item, details, category: work.category };
+  return { item, details };
 }
 
 function renderWorks() {
   const list = document.getElementById("works-list");
-  const filter = document.getElementById("works-filter");
-  const archive = document.getElementById("work-index");
-  const indexLabel = archive?.querySelector("summary span");
-  if (!list || !filter) return null;
-  if (archive) {
-    archive.open = false;
-    archive.addEventListener("toggle", () => {
-      if (indexLabel) indexLabel.textContent = archive.open ? "收起作品目录" : "打开作品目录";
-    });
-  }
+  const navigation = document.getElementById("category-nav");
+  if (!list || !navigation) return;
+  const entries = new Map();
 
-  const entries = new Map(works.map((work) => [work.id, createWork(work)]));
-  list.replaceChildren(...Array.from(entries.values(), (entry) => entry.item));
-  const populatedCategories = new Set(works.map((work) => work.category));
-  const options = [{ id: "all", label: "全部" }, ...categories.filter(({ id }) => populatedCategories.has(id))];
-  const buttons = options.map((option) => {
-    const button = element("button", "filter-button", option.label);
-    button.type = "button";
-    button.setAttribute("aria-controls", list.id);
-    button.addEventListener("click", () => select(option.id));
-    return button;
-  });
-
-  function select(category) {
-    for (const entry of entries.values()) {
-      entry.item.hidden = category !== "all" && entry.category !== category;
-    }
-    buttons.forEach((button, index) => {
-      button.setAttribute("aria-pressed", String(options[index].id === category));
+  const sections = [];
+  const links = [];
+  for (const category of categories) {
+    const matching = works.filter((work) => work.category === category.id);
+    if (!matching.length) continue;
+    const section = element("section", "case-category");
+    section.id = category.id === "video" ? "aigc" : "work-" + category.id;
+    const heading = element("h3", "", category.label);
+    heading.id = section.id + "-title";
+    section.setAttribute("aria-labelledby", heading.id);
+    const copy = element("div", "category-copy");
+    copy.append(heading);
+    if (category.description) copy.append(element("p", "", category.description));
+    const group = element("div", "category-list");
+    matching.forEach((work, index) => {
+      const entry = createWork(work, index === 0);
+      group.append(entry.item);
+      entries.set(work.id, entry.details);
     });
+    section.append(copy, group);
+    sections.push(section);
+    const link = linkTo("#" + section.id, "", category.label);
+    if (link) links.push(link);
   }
+  list.replaceChildren(...sections);
+  navigation.replaceChildren(...links);
 
   function revealHash(hash, focusSummary = false) {
-    let id = hash.slice(1);
+    let id;
     try {
-      id = decodeURIComponent(id);
+      id = decodeURIComponent(hash.slice(1));
     } catch {
       return;
     }
-    const entry = entries.get(id === "moyu-gallery" ? "project-moyu" : id);
-    if (archive && (entry || id === "works")) archive.open = true;
-    if (!entry) return;
-    if (entry.item.hidden) select("all");
-    entry.details.open = true;
-    const target = document.getElementById(id) ?? entry.details;
+    const details = entries.get(id === "moyu-gallery" ? "project-moyu" : id);
+    if (!details) return;
+    details.open = true;
+    const target = document.getElementById(id) ?? details;
     requestAnimationFrame(() => {
-      if (focusSummary) entry.details.querySelector("summary").focus({ preventScroll: true });
+      if (focusSummary) details.querySelector("summary").focus({ preventScroll: true });
       target.scrollIntoView();
     });
   }
 
-  filter.replaceChildren(...buttons);
-  select("all");
   window.addEventListener("hashchange", () => revealHash(location.hash));
   document.addEventListener("click", (event) => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -276,37 +294,6 @@ function renderWorks() {
     if (focusSummary || link.hash === location.hash) revealHash(link.hash, focusSummary);
   });
   revealHash(location.hash);
-  return select;
-}
-
-function renderVideo(selectWorks) {
-  const feature = document.getElementById("video-feature");
-  const video = works.find((work) => work.category === "video" || work.category === "aigc");
-  if (!feature || !video) return;
-
-  const play = video.actions.find(({ href }) => webProtocols.has(parseUrl(href)?.protocol));
-  const media = play
-    ? linkTo(play.href, "video-image")
-    : element("div", "video-image");
-  if (play) media.setAttribute("aria-label", `观看《${video.title}》`);
-  media.append(imageFor(video.hero ?? video.cover));
-
-  const copy = element("div", "video-copy");
-  copy.append(
-    element("h3", "", video.title),
-    element("p", "", video.summary),
-  );
-  const actions = element("div", "work-actions");
-  actions.append(actionLinks(video.actions));
-  if (selectWorks) {
-    const more = linkTo("#works", "", "视频作品");
-    if (more) {
-      more.addEventListener("click", () => selectWorks(video.category));
-      actions.append(more);
-    }
-  }
-  copy.append(actions);
-  feature.replaceChildren(media, copy);
 }
 
 function renderProfile() {
@@ -343,6 +330,6 @@ function renderProfile() {
 }
 
 renderProfile();
+renderStrengths();
+renderWorks();
 renderReel();
-initPremiere();
-renderVideo(renderWorks());
