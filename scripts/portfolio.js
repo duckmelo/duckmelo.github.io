@@ -1,5 +1,5 @@
-import { profile, categories, reel, works } from "../content/portfolio.js";
-import { initShowreel } from "./showreel.js";
+import { profile, categories, reel, works } from "../content/portfolio.js?v=reel-20261210";
+import { initShowreel } from "./showreel.js?v=reel-20261210";
 
 const worksById = new Map(works.map((work) => [work.id, work]));
 const webProtocols = new Set(["http:", "https:"]);
