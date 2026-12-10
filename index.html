@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="严伟铭的个人作品集。AI 游戏工作台、怪谈牌、TI15 模拟、造物主、摸鱼与 AIGC 视频创作。">
-  <meta name="theme-color" content="#131714">
-  <title>严伟铭｜游戏系统与 AI 产品</title>
+  <meta name="description" content="严伟铭的个人作品集。产品经理与游戏系统策划，作品包括 NBAJoker、AI 游戏工作台、《怪谈牌》和 AIGC 影像。">
+  <meta name="theme-color" content="#090911">
+  <title>严伟铭｜产品设计与游戏系统</title>
+  <link rel="preload" href="./assets/ywm-sculpture.webp" as="image">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./scripts/portfolio.js"></script>
 </head>
@@ -18,8 +19,8 @@
         <span>严伟铭</span>
       </a>
       <nav aria-label="主导航">
+        <a href="#showreel">精选</a>
         <a href="#works">作品</a>
-        <a href="#aigc">影像</a>
         <a href="#about">经历</a>
       </nav>
       <a class="header-contact" href="#contact">联系 <span aria-hidden="true">↗</span></a>
@@ -27,48 +28,62 @@
   </header>
 
   <main id="main">
-    <section class="hero layout" aria-label="严伟铭与精选作品">
-      <div class="intro">
-        <p class="intro-role" id="profile-role">游戏策划 / 产品经理</p>
-        <h1>游戏系统<br><em>与 AI 产品</em></h1>
-        <p class="intro-paragraph" id="profile-intro">我是严伟铭。我设计游戏玩法与互动产品，也亲手把它们做成能试玩、能验证的作品。</p>
-        <div class="intro-actions">
-          <a class="button button-primary" href="#works">浏览作品 <span aria-hidden="true">↓</span></a>
-          <a class="text-link" href="#about">工作经历 <span aria-hidden="true">↘</span></a>
-        </div>
-      </div>
-      <div class="showcase">
-        <div class="stage" id="hero-stage" aria-live="polite"></div>
-        <div class="stage-tabs" id="hero-tabs" role="group" aria-label="切换精选作品"></div>
-        <noscript>
-          <div class="stage-fallback">
-            <img src="./assets/workbench-art-directions.png" alt="AI 游戏工作台展示三种足球美术方向" width="1440" height="960">
-            <a href="https://github.com/duckmelo/AI-">查看 AI 游戏工作台 ↗</a>
+    <section class="premiere" id="premiere" aria-labelledby="premiere-title">
+      <div class="premiere-floor" aria-hidden="true"></div>
+      <div class="premiere-orbit" aria-hidden="true"></div>
+      <div class="premiere-stage layout">
+        <div class="premiere-copy">
+          <p class="intro-role" id="profile-role">产品经理 · 游戏系统策划</p>
+          <h1 id="premiere-title">严伟铭</h1>
+          <p class="intro-paragraph" id="profile-intro">我做 AI 产品与游戏系统设计，也把想法做成可运行的工具和可玩的原型。</p>
+          <div class="premiere-actions">
+            <a class="button button-primary" href="#showreel">开始放映 <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#works">全部作品 <span aria-hidden="true">↘</span></a>
           </div>
-        </noscript>
+        </div>
+        <img class="premiere-object" src="./assets/ywm-sculpture.webp" alt="" width="1070" height="1070" fetchpriority="high">
+      </div>
+      <div class="premiere-foot layout">
+        <a href="#about">阿里巴巴 · 腾讯 · 叠纸 · 网易</a>
+        <a href="#showreel">下滑播放 <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="showreel" id="showreel" aria-label="精选作品放映">
+      <div class="reel-sticky">
+        <div class="reel-chapters" id="reel-chapters"></div>
+        <div class="reel-controls layout">
+          <div class="reel-position" aria-hidden="true"><span id="reel-current">01</span><span>/</span><span id="reel-total"></span></div>
+          <div class="reel-dots" id="reel-dots" role="group" aria-label="切换放映章节"></div>
+          <button type="button" class="reel-next">下一幕 <span aria-hidden="true">↓</span></button>
+          <div class="reel-progress" aria-hidden="true"><span></span></div>
+        </div>
+        <noscript><a class="reel-fallback" href="#works">查看全部作品 ↓</a></noscript>
       </div>
     </section>
 
     <section class="archive layout" id="works" aria-labelledby="works-title">
-      <div class="section-heading">
-        <h2 id="works-title">作品索引</h2>
+      <h2 id="works-title">全部作品</h2>
+      <details id="work-index" class="work-index" open>
+        <summary class="index-toggle"><span>打开作品目录</span><span aria-hidden="true">+</span></summary>
         <div class="filter" id="works-filter" role="group" aria-label="按类型筛选作品"></div>
-      </div>
-      <div class="works-list" id="works-list"></div>
-      <noscript>
-        <ul class="fallback-links">
-          <li><a href="https://github.com/duckmelo/AI-">AI 游戏工作台 · 源码</a></li>
-          <li><a href="https://store.steampowered.com/app/5308100/_/">怪谈牌 · Steam</a></li>
-          <li><a href="https://mydreamti.online/">TI15 模拟 · 在线体验</a></li>
-          <li><a href="https://planet-genesis.pages.dev/">造物主 · 在线体验</a></li>
-          <li><a href="./assets/moyu-stealth.webp">摸鱼 · 实机截图</a></li>
-          <li><a href="https://www.bilibili.com/video/BV1XEWg6VE7B/">童年动漫真人版 · B 站</a></li>
-        </ul>
-      </noscript>
+        <div class="works-list" id="works-list"></div>
+        <noscript>
+          <ul class="fallback-links">
+            <li><a href="https://thunderstore.io/c/balatro/p/FirstFive/NBAJoker/">NBAJoker · Thunderstore</a></li>
+            <li><a href="https://github.com/duckmelo/AI-">AI 游戏工作台 · 源码</a></li>
+            <li><a href="https://store.steampowered.com/app/5308100/_/">怪谈牌 · Steam</a></li>
+            <li><a href="https://mydreamti.online/">TI15 模拟 · 在线体验</a></li>
+            <li><a href="https://planet-genesis.pages.dev/">造物主 · 在线体验</a></li>
+            <li><a href="./assets/moyu-stealth.webp">摸鱼 · 实机截图</a></li>
+            <li><a href="https://www.bilibili.com/video/BV1XEWg6VE7B/">童年动漫真人版 · B 站</a></li>
+          </ul>
+        </noscript>
+      </details>
     </section>
 
     <section class="video-section" id="aigc" aria-labelledby="video-title">
-      <div class="layout video-layout">
+      <div class="layout">
         <div class="section-heading">
           <h2 id="video-title">AIGC 影像</h2>
           <a class="text-link" href="https://space.bilibili.com/481916569" target="_blank" rel="noopener noreferrer">B 站 · 特斯推 <span aria-hidden="true">↗</span></a>

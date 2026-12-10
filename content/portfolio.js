@@ -50,17 +50,41 @@ export const categories = [
   { id: 'article', label: '文章' },
 ];
 
-export const featured = ['project-ai-workbench', 'project-0', 'video-cartoon-live-action'];
+export const featured = ['project-nbajoker', 'project-ai-workbench', 'project-0', 'video-cartoon-live-action'];
 
 export const works = [
+  {
+    id: 'project-nbajoker',
+    category: 'game',
+    title: 'NBAJoker',
+    subtitle: '《小丑牌》篮球主题球迷模组',
+    status: 'Thunderstore 已发布',
+    tagline: '《小丑牌》Mod · 选秀组队与工资帽',
+    tone: '#C98A40',
+    summary: '从 150 张球员小丑牌中选秀组队，让首发位置、球员羁绊和薪资影响牌局策略。',
+    cover: { src: 'assets/nbajoker-cover.webp', alt: 'NBAJoker 宣传片中并排展示库里、杜兰特、詹姆斯的像素卡牌', position: 'center 38%' },
+    actions: [{ label: '在 Thunderstore 下载', href: 'https://thunderstore.io/c/balatro/p/FirstFive/NBAJoker/' }],
+    detail: {
+      lead: '为《小丑牌》设计并开发篮球主题模组，支持简体中文和英语。',
+      sections: [
+        { title: '选秀与阵容', text: '普通新局从三张球员牌中选一张。系统自动安排首发与替补，根据位置组合计算阵容倍率，九组球员羁绊也可由替补触发。' },
+        { title: '工资帽与奢侈税', text: '首发计薪，商店显示超帽预警。选择盲注时锁定薪资，获胜结算时扣税，连续超帽获胜会提高税额。' },
+      ],
+      gallery: [
+        { src: 'assets/nbajoker-salary-cap.webp', alt: '模组实机商店同时显示五名首发、阵容倍率、工资帽和预计税额', caption: '商店实机 · 在招募前核对首发薪资和超帽成本。' },
+      ],
+    },
+  },
   {
     id: 'project-ai-workbench',
     category: 'tool',
     title: 'AI 游戏工作台',
     subtitle: '面向独立创作者的 AI 游戏原型制作工具',
     status: '源码公开 · 本机运行',
+    tagline: '从玩法构思到试玩复测',
+    tone: '#8C75D6',
     summary: '从一句玩法想法出发，在同一个工作区确认方案、制作可玩版本，再根据反馈修复和复测。',
-    cover: { src: 'assets/workbench-art-directions.png', alt: '工作台并排展示足球原型的三种美术方向', position: 'center 43%' },
+    cover: { src: 'assets/workbench-onboarding.webp', alt: 'AI 游戏工作台首次接入页提供 DeepSeek API 与 Codex CLI 选项' },
     actions: [
       { label: '查看 GitHub', href: 'https://github.com/duckmelo/AI-' },
       { label: '下载 ZIP', href: 'https://github.com/duckmelo/AI-/archive/refs/heads/main.zip' },
@@ -70,13 +94,8 @@ export const works = [
       sections: [
         { title: '上下文与角色 Skill', text: '按项目和阶段保存对话、确认稿、版本与测试记录，后续任务按需接续。Codex CLI 和 DeepSeek 共用带版本的角色 Skill。' },
         { title: '文件写入授权', text: '先选择已有文件，再核对逐文件改动和检查项，一次批准后由工作台执行。原文件发生变化时，需重新生成方案。' },
-        { title: 'WebGL 足球原型验证', text: '根据 v2 试玩反馈生成 v3 可试玩候选，调整主动抢断、队友回传和弧线必杀。5 项自动检查通过，候选待按原反馈和通过标准进行人工复测。' },
+        { title: '构建、试玩与验收', text: '展示后台构建进度，保留版本与对应文档。试玩反馈可以关联到修复候选，用户核对改动、运行检查并提交人工复测，再决定采用哪个版本。' },
         { title: '本机启动', text: '使用 Node.js 22 或更新版本，解压后执行 node server.mjs。' },
-      ],
-      gallery: [
-        { src: 'assets/workbench-playtest.png', alt: '工作台制作页打开 WebGL 足球原型，并显示 AI 对话面板', caption: '制作与试玩 · 在同一界面对照设计并试玩原型。' },
-        { src: 'assets/workbench-versions.png', alt: '工作台版本记录展示当前制作版本和待复测的候选版本', caption: '版本管理 · 保留构建依据和试玩记录，复测后再选用版本。' },
-        { src: 'assets/workbench-repair-comparison.png', alt: '工作台对照 v2 和 v3 的三项玩法改动并显示五项自动检查结果', caption: '候选复测 · v3 通过五项自动检查，待人工复测。' },
       ],
     },
   },
@@ -86,6 +105,8 @@ export const works = [
     title: '怪谈牌',
     subtitle: '中式怪谈扑克牌组构筑 Roguelite',
     status: 'Steam 商店已上架 · Demo 阶段',
+    tagline: '九张手牌，三道得分门槛',
+    tone: '#AB5554',
     summary: '把九张手牌分成三组，应对不同得分门槛，在牌型、灵契和怪谈规则之间取舍。',
     cover: { src: 'assets/taboos-game.webp', alt: '怪谈牌实机画面' },
     hero: { src: 'assets/taboos-header.webp', alt: '怪谈牌 Steam 商店封面' },
@@ -145,6 +166,8 @@ export const works = [
     title: '童年动漫真人版',
     subtitle: '动画真人化短片 · AI 全民制作人',
     status: 'B 站已发布 · 05:53',
+    tagline: '换个台，进入另一个动画世界',
+    tone: '#A86B43',
     summary: '主角每换一次台，就进入一个童年动画的场景。用真人电影的质感重新呈现《龙珠》《哆啦A梦》《数码宝贝》和《宝可梦》。',
     cover: { src: 'assets/aigc-cartoon-live-action.jpg', alt: '短片中男孩靠在石墙旁，远处有一头穿过沙尘的骷髅怪兽' },
     actions: [

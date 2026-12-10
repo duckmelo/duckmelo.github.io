@@ -1,4 +1,5 @@
 import { profile, categories, featured, works } from "../content/portfolio.js";
+import { initShowreel } from "./showreel.js";
 
 const worksById = new Map(works.map((work) => [work.id, work]));
 const webProtocols = new Set(["http:", "https:"]);
@@ -51,38 +52,106 @@ function actionLinks(actions, className) {
   return links;
 }
 
-function renderHero() {
-  const stage = document.getElementById("hero-stage");
-  const tabs = document.getElementById("hero-tabs");
+function renderReel() {
+  const root = document.getElementById("showreel");
+  const stage = document.getElementById("reel-chapters");
+  const controls = document.getElementById("reel-dots");
   const selections = featured.map((id) => worksById.get(id)).filter(Boolean);
-  if (!stage || !tabs || !selections.length) return;
-
-  const buttons = selections.map((work) => {
-    const button = element("button", "stage-tab");
-    button.type = "button";
-    button.setAttribute("aria-controls", stage.id);
-    button.append(element("strong", "", work.title));
-    button.addEventListener("click", () => select(work));
-    return button;
-  });
-
-  function select(work) {
-    const copy = element("div", "stage-copy");
-    const link = linkTo(`#${work.id}`, "stage-link", "查看案例");
-    copy.append(
-      element("p", "stage-meta", work.status),
-      element("h2", "stage-title", work.title),
-      element("p", "stage-summary", work.summary),
-    );
-    if (link) copy.append(link);
-    stage.replaceChildren(imageFor(work.hero ?? work.cover, "stage-image", "eager"), copy);
-    buttons.forEach((button, index) => {
-      button.setAttribute("aria-pressed", String(selections[index] === work));
-    });
+  if (!root || !stage || !controls || !selections.length) {
+    if (root) root.hidden = true;
+    return;
   }
 
-  tabs.replaceChildren(...buttons);
-  select(selections[0]);
+  root.style.setProperty("--count", selections.length);
+  const chapters = [];
+  const buttons = [];
+
+  selections.forEach((work, index) => {
+    const chapter = element("article", "reel-chapter");
+    const titleId = "reel-title-" + index;
+    chapter.id = "reel-chapter-" + index;
+    chapter.dataset.index = String(index);
+    chapter.setAttribute("aria-labelledby", titleId);
+    chapter.inert = index !== 0;
+    if (index === 0) chapter.classList.add("is-active");
+    chapter.setAttribute("aria-hidden", String(index !== 0));
+    if (/^#[0-9a-f]{6}$/i.test(work.tone ?? "")) {
+      chapter.style.setProperty("--tone", work.tone);
+    }
+
+    const flare = element("div", "reel-flare");
+    const image = work.hero ?? work.cover;
+    const medium = image ?? { src: "assets/ywm-sculpture.webp", alt: "" };
+    const visual = element("div", image ? "reel-visual" : "reel-visual is-artifact");
+    visual.append(imageFor(medium, "reel-media", "eager"));
+    chapter.append(flare);
+    if (image) {
+      const backdrop = imageFor({ ...image, alt: "" }, "reel-backdrop", "eager");
+      backdrop.setAttribute("aria-hidden", "true");
+      chapter.append(backdrop);
+    }
+    chapter.append(visual);
+
+    const copy = element("div", "reel-copy layout");
+    const title = element("h2", "reel-title", work.title);
+    title.id = titleId;
+    const link = linkTo("#" + work.id, "button reel-link", "查看作品 ↘");
+    const categoryLabel = categories.find(({ id }) => id === work.category)?.label;
+    copy.append(
+      element("p", "reel-kicker", [categoryLabel, work.status].filter(Boolean).join(" / ")),
+      title,
+      element("p", "reel-subtitle", work.tagline ?? work.subtitle),
+      element("p", "reel-summary", work.summary),
+      link,
+    );
+    chapter.append(copy);
+    chapters.push(chapter);
+
+    const button = element("button", "reel-dot", work.title);
+    button.type = "button";
+    button.setAttribute("aria-controls", chapter.id);
+    button.setAttribute("aria-pressed", String(index === 0));
+    buttons.push(button);
+  });
+
+  stage.replaceChildren(...chapters);
+  controls.replaceChildren(...buttons);
+  initShowreel(root);
+}
+
+function initPremiere() {
+  const premiere = document.getElementById("premiere");
+  if (!premiere) return;
+  const motion = matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)");
+  let nextFrame = 0;
+  let x = 0;
+  let y = 0;
+
+  function applyDrift() {
+    nextFrame = 0;
+    premiere.style.setProperty("--hero-x", x.toFixed(3));
+    premiere.style.setProperty("--hero-y", y.toFixed(3));
+  }
+
+  function queueDrift() {
+    if (!nextFrame) nextFrame = requestAnimationFrame(applyDrift);
+  }
+
+  function reset() {
+    x = 0;
+    y = 0;
+    queueDrift();
+  }
+
+  premiere.addEventListener("pointermove", (event) => {
+    if (!motion.matches || event.pointerType === "touch") return;
+    const bounds = premiere.getBoundingClientRect();
+    x = (event.clientX - bounds.left) / bounds.width * 2 - 1;
+    y = (event.clientY - bounds.top) / bounds.height * 2 - 1;
+    queueDrift();
+  }, { passive: true });
+  premiere.addEventListener("pointerleave", reset);
+  motion.addEventListener("change", reset);
 }
 
 function createWork(work) {
@@ -95,7 +164,8 @@ function createWork(work) {
   heading.append(element("strong", "", work.title), element("span", "", work.subtitle));
   const expand = element("span", "work-expand", "+");
   expand.setAttribute("aria-hidden", "true");
-  summary.append(imageFor(work.cover, "work-thumb"), heading, element("span", "work-status", work.status), expand);
+  const thumbnail = work.cover ? imageFor(work.cover, "work-thumb") : element("span", "work-fallback");
+  summary.append(thumbnail, heading, element("span", "work-status", work.status), expand);
 
   const body = element("div", "work-body");
   const description = element("div", "work-description");
@@ -144,7 +214,15 @@ function createWork(work) {
 function renderWorks() {
   const list = document.getElementById("works-list");
   const filter = document.getElementById("works-filter");
+  const archive = document.getElementById("work-index");
+  const indexLabel = archive?.querySelector("summary span");
   if (!list || !filter) return null;
+  if (archive) {
+    archive.open = false;
+    archive.addEventListener("toggle", () => {
+      if (indexLabel) indexLabel.textContent = archive.open ? "收起作品目录" : "打开作品目录";
+    });
+  }
 
   const entries = new Map(works.map((work) => [work.id, createWork(work)]));
   list.replaceChildren(...Array.from(entries.values(), (entry) => entry.item));
@@ -175,6 +253,7 @@ function renderWorks() {
       return;
     }
     const entry = entries.get(id === "moyu-gallery" ? "project-moyu" : id);
+    if (archive && (entry || id === "works")) archive.open = true;
     if (!entry) return;
     if (entry.item.hidden) select("all");
     entry.details.open = true;
@@ -193,7 +272,7 @@ function renderWorks() {
     if (!(event.target instanceof Element)) return;
     const link = event.target.closest("a[href^='#']");
     if (!link) return;
-    const focusSummary = link.classList.contains("stage-link") && event.detail === 0;
+    const focusSummary = link.classList.contains("reel-link") && event.detail === 0;
     if (focusSummary || link.hash === location.hash) revealHash(link.hash, focusSummary);
   });
   revealHash(location.hash);
@@ -264,5 +343,6 @@ function renderProfile() {
 }
 
 renderProfile();
-renderHero();
+renderReel();
+initPremiere();
 renderVideo(renderWorks());
