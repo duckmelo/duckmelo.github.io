@@ -3,101 +3,70 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="严伟铭的个人作品集。产品经理与游戏系统策划，作品包括 NBAJoker、AI 游戏工作台、《怪谈牌》和 AIGC 影像。">
-  <meta name="theme-color" content="#090911">
-  <title>严伟铭｜产品设计与游戏系统</title>
-  <link rel="preload" href="./assets/ywm-sculpture.webp" as="image">
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./scripts/portfolio.js"></script>
+  <meta name="description" content="严伟铭的个人作品与经历，涵盖游戏设计、平台工具、AIGC 和产品设计。">
+  <meta name="theme-color" content="#101110">
+  <title>严伟铭｜个人作品展映</title>
+  <link rel="stylesheet" href="./style.css?v=inline">
+  <link rel="stylesheet" href="./reel-visuals.css?v=ribbon">
+  <link rel="stylesheet" href="./screening.css?v=film">
+  <link rel="stylesheet" href="./gallery.css?v=ribbon">
+  <link rel="stylesheet" href="./archive.css?v=inline">
+  <script type="module" src="./scripts/portfolio.js?v=inline"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">跳到内容</a>
   <header class="site-header">
-    <div class="layout header-layout">
-      <a class="brand" href="#top" aria-label="严伟铭，回到首页">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span>严伟铭</span>
-      </a>
-      <nav aria-label="主导航">
-        <a href="#showreel">精选</a>
-        <a href="#works">作品</a>
-        <a href="#about">经历</a>
+    <div class="layout site-nav">
+      <div class="site-identity">
+        <a class="brand" href="#top">严伟铭</a>
+        <p class="profile-role" id="profile-role">产品经理 · 游戏系统策划</p>
+      </div>
+      <nav id="module-nav" aria-label="主导航">
+        <a href="#showreel">展映</a>
       </nav>
-      <a class="header-contact" href="#contact">联系 <span aria-hidden="true">↗</span></a>
+      <a class="site-contact" href="#contact">联系 <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
   <main id="main">
-    <section class="premiere" id="premiere" aria-labelledby="premiere-title">
-      <div class="premiere-floor" aria-hidden="true"></div>
-      <div class="premiere-orbit" aria-hidden="true"></div>
-      <div class="premiere-stage layout">
-        <div class="premiere-copy">
-          <p class="intro-role" id="profile-role">产品经理 · 游戏系统策划</p>
-          <h1 id="premiere-title">严伟铭</h1>
-          <p class="intro-paragraph" id="profile-intro">我做 AI 产品与游戏系统设计，也把想法做成可运行的工具和可玩的原型。</p>
-          <div class="premiere-actions">
-            <a class="button button-primary" href="#showreel">开始放映 <span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="#works">全部作品 <span aria-hidden="true">↘</span></a>
+    <section class="showreel" id="showreel" aria-labelledby="reel-heading">
+      <h1 id="reel-heading" class="visually-hidden">个人作品展映</h1>
+      <div class="reel-frame">
+        <div class="reel-screen gallery-stage">
+          <div class="gallery-floor" aria-hidden="true"></div>
+          <div class="reel-chapters" id="reel-chapters" aria-label="展映作品"></div>
+          <noscript>
+            <img src="./assets/taboos-game.webp" alt="《怪谈牌》实机画面">
+          </noscript>
+        </div>
+        <div class="gallery-caption" id="reel-caption"></div>
+        <div class="reel-controls">
+          <div class="reel-transport" role="group" aria-label="播放控制">
+            <button type="button" class="reel-prev" aria-label="上一幕" title="上一幕">‹</button>
+            <button type="button" class="reel-play"><span class="reel-play-label">播放</span></button>
+            <button type="button" class="reel-next" aria-label="下一幕" title="下一幕">›</button>
           </div>
-        </div>
-        <img class="premiere-object" src="./assets/ywm-sculpture.webp" alt="" width="1070" height="1070" fetchpriority="high">
-      </div>
-      <div class="premiere-foot layout">
-        <a href="#about">阿里巴巴 · 腾讯 · 叠纸 · 网易</a>
-        <a href="#showreel">下滑播放 <span aria-hidden="true">↓</span></a>
-      </div>
-    </section>
-
-    <section class="showreel" id="showreel" aria-label="精选作品放映">
-      <div class="reel-sticky">
-        <div class="reel-chapters" id="reel-chapters"></div>
-        <div class="reel-controls layout">
+          <span class="gallery-drag-hint" aria-hidden="true">左右拖动切换</span>
+          <input type="range" class="reel-seeker" id="reel-seeker" min="0" max="1000" value="0" aria-label="放映进度">
           <div class="reel-position" aria-hidden="true"><span id="reel-current">01</span><span>/</span><span id="reel-total"></span></div>
-          <div class="reel-dots" id="reel-dots" role="group" aria-label="切换放映章节"></div>
-          <button type="button" class="reel-next">下一幕 <span aria-hidden="true">↓</span></button>
-          <div class="reel-progress" aria-hidden="true"><span></span></div>
+          <a class="section-link gallery-index-link" href="#modules">全部作品 <span aria-hidden="true">↓</span></a>
         </div>
-        <noscript><a class="reel-fallback" href="#works">查看全部作品 ↓</a></noscript>
       </div>
     </section>
 
-    <section class="archive layout" id="works" aria-labelledby="works-title">
-      <h2 id="works-title">全部作品</h2>
-      <details id="work-index" class="work-index" open>
-        <summary class="index-toggle"><span>打开作品目录</span><span aria-hidden="true">+</span></summary>
-        <div class="filter" id="works-filter" role="group" aria-label="按类型筛选作品"></div>
-        <div class="works-list" id="works-list"></div>
-        <noscript>
-          <ul class="fallback-links">
-            <li><a href="https://thunderstore.io/c/balatro/p/FirstFive/NBAJoker/">NBAJoker · Thunderstore</a></li>
-            <li><a href="https://github.com/duckmelo/AI-">AI 游戏工作台 · 源码</a></li>
-            <li><a href="https://store.steampowered.com/app/5308100/_/">怪谈牌 · Steam</a></li>
-            <li><a href="https://mydreamti.online/">TI15 模拟 · 在线体验</a></li>
-            <li><a href="https://planet-genesis.pages.dev/">造物主 · 在线体验</a></li>
-            <li><a href="./assets/moyu-stealth.webp">摸鱼 · 实机截图</a></li>
-            <li><a href="https://www.bilibili.com/video/BV1XEWg6VE7B/">童年动漫真人版 · B 站</a></li>
-          </ul>
-        </noscript>
-      </details>
-    </section>
-
-    <section class="video-section" id="aigc" aria-labelledby="video-title">
-      <div class="layout">
-        <div class="section-heading">
-          <h2 id="video-title">AIGC 影像</h2>
-          <a class="text-link" href="https://space.bilibili.com/481916569" target="_blank" rel="noopener noreferrer">B 站 · 特斯推 <span aria-hidden="true">↗</span></a>
-        </div>
-        <div id="video-feature"></div>
-      </div>
-    </section>
-
-    <section class="about layout" id="about" aria-labelledby="about-title">
-      <div class="about-bio">
-        <h2 id="about-title">工作经历</h2>
-        <div id="bio"></div>
-      </div>
-      <ol class="timeline" id="experience" aria-label="职业和教育经历"></ol>
+    <section class="module-section layout" id="modules" aria-labelledby="works">
+      <h2 class="visually-hidden" id="works">作品与经历</h2>
+      <div id="module-panels" class="module-panels"></div>
+      <noscript>
+        <ul class="fallback-links">
+          <li><a href="https://store.steampowered.com/app/5308100/_/">怪谈牌 · Steam</a></li>
+          <li><a href="https://thunderstore.io/c/balatro/p/FirstFive/NBAJoker/">NBAJoker · Thunderstore</a></li>
+          <li><a href="https://github.com/duckmelo/AI-">AI 游戏工作台 · 源码</a></li>
+          <li><a href="https://space.bilibili.com/481916569">AIGC · B 站</a></li>
+          <li><a href="https://mydreamti.online/">TI15 模拟 · 在线体验</a></li>
+          <li><a href="https://planet-genesis.pages.dev/">造物主 · 在线体验</a></li>
+        </ul>
+      </noscript>
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
@@ -113,5 +82,9 @@
     <span>© 严伟铭</span>
     <a href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
   </footer>
+  <dialog class="gallery-dialog" id="gallery-dialog" aria-labelledby="gallery-dialog-title">
+    <button class="gallery-close" type="button" aria-label="关闭详情" autofocus>×</button>
+    <div class="gallery-dialog-content"></div>
+  </dialog>
 </body>
 </html>

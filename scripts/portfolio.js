@@ -1,5 +1,9 @@
-import { profile, categories, featured, works } from "../content/portfolio.js";
-import { initShowreel } from "./showreel.js";
+import { profile, modules, reel, works } from "../content/portfolio.js?v=film";
+import { initShowreel } from "./showreel.js?v=ribbon";
+import { initModuleNavigation } from "./module-nav.js?v=inline";
+import { createReelVisual } from "./reel-visuals.js?v=ribbon";
+import { initGalleryTrack } from "./gallery-track.js?v=ribbon";
+import { initGalleryDetail } from "./gallery-detail.js?v=ribbon";
 
 const worksById = new Map(works.map((work) => [work.id, work]));
 const webProtocols = new Set(["http:", "https:"]);
@@ -52,297 +56,346 @@ function actionLinks(actions, className) {
   return links;
 }
 
-function renderReel() {
-  const root = document.getElementById("showreel");
-  const stage = document.getElementById("reel-chapters");
-  const controls = document.getElementById("reel-dots");
-  const selections = featured.map((id) => worksById.get(id)).filter(Boolean);
-  if (!root || !stage || !controls || !selections.length) {
-    if (root) root.hidden = true;
-    return;
-  }
+const panelIds = { aigc: "aigc", experience: "about", strengths: "strengths" };
 
-  root.style.setProperty("--count", selections.length);
-  const chapters = [];
-  const buttons = [];
-
-  selections.forEach((work, index) => {
-    const chapter = element("article", "reel-chapter");
-    const titleId = "reel-title-" + index;
-    chapter.id = "reel-chapter-" + index;
-    chapter.dataset.index = String(index);
-    chapter.setAttribute("aria-labelledby", titleId);
-    chapter.inert = index !== 0;
-    if (index === 0) chapter.classList.add("is-active");
-    chapter.setAttribute("aria-hidden", String(index !== 0));
-    if (/^#[0-9a-f]{6}$/i.test(work.tone ?? "")) {
-      chapter.style.setProperty("--tone", work.tone);
-    }
-
-    const flare = element("div", "reel-flare");
-    const image = work.hero ?? work.cover;
-    const medium = image ?? { src: "assets/ywm-sculpture.webp", alt: "" };
-    const visual = element("div", image ? "reel-visual" : "reel-visual is-artifact");
-    visual.append(imageFor(medium, "reel-media", "eager"));
-    chapter.append(flare);
-    if (image) {
-      const backdrop = imageFor({ ...image, alt: "" }, "reel-backdrop", "eager");
-      backdrop.setAttribute("aria-hidden", "true");
-      chapter.append(backdrop);
-    }
-    chapter.append(visual);
-
-    const copy = element("div", "reel-copy layout");
-    const title = element("h2", "reel-title", work.title);
-    title.id = titleId;
-    const link = linkTo("#" + work.id, "button reel-link", "查看作品 ↘");
-    const categoryLabel = categories.find(({ id }) => id === work.category)?.label;
-    copy.append(
-      element("p", "reel-kicker", [categoryLabel, work.status].filter(Boolean).join(" / ")),
-      title,
-      element("p", "reel-subtitle", work.tagline ?? work.subtitle),
-      element("p", "reel-summary", work.summary),
-      link,
-    );
-    chapter.append(copy);
-    chapters.push(chapter);
-
-    const button = element("button", "reel-dot", work.title);
-    button.type = "button";
-    button.setAttribute("aria-controls", chapter.id);
-    button.setAttribute("aria-pressed", String(index === 0));
-    buttons.push(button);
-  });
-
-  stage.replaceChildren(...chapters);
-  controls.replaceChildren(...buttons);
-  initShowreel(root);
+function panelId(id) {
+  return panelIds[id] ?? "module-" + id;
 }
 
-function initPremiere() {
-  const premiere = document.getElementById("premiere");
-  if (!premiere) return;
-  const motion = matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)");
-  let nextFrame = 0;
-  let x = 0;
-  let y = 0;
+function workVideo(work, preview = false) {
+  const video = element("video", preview ? "reel-video" : "work-video");
+  video.playsInline = true;
+  video.controls = !preview;
+  video.defaultMuted = preview;
+  video.muted = preview;
+  video.preload = "none";
+  video.setAttribute("aria-label", work.video.label);
+  if (work.cover) video.poster = work.cover.src;
+  if (preview) video.dataset.src = work.video.src;
+  else video.src = work.video.src;
+  return video;
+}
 
-  function applyDrift() {
-    nextFrame = 0;
-    premiere.style.setProperty("--hero-x", x.toFixed(3));
-    premiere.style.setProperty("--hero-y", y.toFixed(3));
+function galleryMedia(scene, work, preview = false) {
+  const media = element("div", "gallery-media");
+  const artwork = scene.image ?? work?.cover;
+  if (work?.video) {
+    if (preview && artwork) media.append(imageFor(artwork, "gallery-photo", "eager"));
+    media.append(workVideo(work, preview));
+    return media;
   }
+  media.append(artwork ? imageFor(artwork, "gallery-photo", "eager") : createReelVisual(scene));
+  return media;
+}
 
-  function queueDrift() {
-    if (!nextFrame) nextFrame = requestAnimationFrame(applyDrift);
+function openScene(dialog, scene, work, sourceMedia, opener, progress) {
+  const detail = element("div", "gallery-detail");
+  const heading = element("div", "gallery-detail-heading");
+  const title = element("h2", "", work?.title ?? scene.label);
+  title.id = "gallery-dialog-title";
+  heading.append(element("p", "gallery-category", scene.label), title, element("p", "", scene.subtitle));
+  const media = galleryMedia(scene, work);
+  const art = media.querySelector(".shot-art");
+  if (art) {
+    const jobs = Number(art.dataset.jobs);
+    const currentJob = Math.min(jobs - 1, Math.floor(progress * jobs));
+    art.paint(jobs ? (currentJob + .5) / jobs : progress);
   }
+  const body = work ? workContent(work) : scene.moduleId === "experience" ? experienceContent(false) : strengthsContent();
+  detail.append(heading, media, body);
+  dialog.open({ media, detail, sourceMedia, opener });
+}
 
-  function reset() {
-    x = 0;
-    y = 0;
-    queueDrift();
-  }
+function renderReel() {
+  const root = document.getElementById("showreel");
+  const stage = root?.querySelector(".gallery-stage");
+  const rail = document.getElementById("reel-chapters");
+  const caption = document.getElementById("reel-caption");
+  if (!stage || !rail || !caption || !reel.length) return;
+  const dialog = initGalleryDetail(document.getElementById("gallery-dialog"));
 
-  premiere.addEventListener("pointermove", (event) => {
-    if (!motion.matches || event.pointerType === "touch") return;
-    const bounds = premiere.getBoundingClientRect();
-    x = (event.clientX - bounds.left) / bounds.width * 2 - 1;
-    y = (event.clientY - bounds.top) / bounds.height * 2 - 1;
-    queueDrift();
-  }, { passive: true });
-  premiere.addEventListener("pointerleave", reset);
-  motion.addEventListener("change", reset);
+  let activeIndex = -1;
+  let progress = 0;
+  const captions = [];
+  const buttons = [];
+  const chapters = reel.map((scene, index) => {
+    const work = worksById.get(scene.workId);
+    const chapter = element("article", "reel-chapter");
+    chapter.dataset.seconds = String(scene.seconds ?? 4);
+    chapter.dataset.visual = scene.visual;
+    chapter.dataset.posterSeconds = String(scene.posterSeconds ?? 0);
+    const media = galleryMedia(scene, work, true);
+    media.setAttribute("aria-hidden", "true");
+    const tile = element("button", "gallery-tile");
+    tile.type = "button";
+    tile.setAttribute("aria-label", "切换到" + scene.subtitle);
+    const neighbor = element("span", "gallery-tile-name", work?.title ?? scene.label);
+    neighbor.setAttribute("aria-hidden", "true");
+    const mark = element("span", "gallery-open-mark", "↗");
+    mark.setAttribute("aria-hidden", "true");
+    tile.append(neighbor, mark);
+    chapter.append(media, tile);
+
+    const summary = element("article", "gallery-summary");
+    summary.inert = true;
+    summary.dataset.visual = scene.visual;
+    const identity = element("div", "gallery-identity");
+    const category = element("p", "gallery-category", scene.label);
+    const title = element("h2", "gallery-project-name", work?.title ?? scene.subtitle);
+    if (work && scene.subtitle.startsWith(`${work.title} · `)) {
+      category.append(element("span", "gallery-genre", scene.subtitle.slice(work.title.length + 3)));
+    }
+    identity.append(category, title);
+    const story = element("div", "gallery-story");
+    story.append(element("h3", "", scene.title), element("p", "", scene.text));
+    const target = work?.id ?? panelId(scene.moduleId);
+    const more = linkTo("#" + target, "gallery-more", "查看详情 ↓");
+    tile.addEventListener("click", (event) => {
+      if (index !== activeIndex) {
+        player.select(index);
+        return;
+      }
+      player.pause();
+      track.clearLens();
+      openScene(dialog, scene, work, media, event.currentTarget, progress);
+    });
+    summary.append(identity, story, more);
+    captions.push(summary);
+    buttons.push(tile);
+    return chapter;
+  });
+  rail.replaceChildren(...chapters);
+  caption.replaceChildren(...captions);
+  const track = initGalleryTrack(stage, {
+    select: (index) => player.select(index),
+    hold: (value) => player.hold(value),
+  });
+  const player = initShowreel(root, {
+    onScene(state) {
+      const { index } = state;
+      if (index !== activeIndex) {
+        if (activeIndex >= 0) {
+          captions[activeIndex].inert = true;
+          buttons[activeIndex].removeAttribute("aria-haspopup");
+          buttons[activeIndex].setAttribute("aria-label", "切换到" + reel[activeIndex].subtitle);
+        }
+        buttons[index].setAttribute("aria-haspopup", "dialog");
+        buttons[index].setAttribute("aria-label", reel[index].subtitle);
+        captions[index].inert = false;
+        track.sync(index);
+        activeIndex = index;
+        const tone = reel[index].tone ?? worksById.get(reel[index].workId)?.tone;
+        if (/^#[0-9a-f]{6}$/i.test(tone ?? "")) stage.style.setProperty("--gallery-tone", tone);
+      }
+      progress = state.shotProgress;
+      track.paint(progress);
+    },
+  });
+  stage.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    const index = activeIndex + (event.key === "ArrowRight" ? 1 : -1);
+    if (!buttons[index]) return;
+    player.select(index);
+    buttons[index].focus({ preventScroll: true });
+  });
 }
 
 function createWork(work) {
-  const item = element("article", "work-item");
-  const details = element("details", "work-details");
-  details.id = work.id;
+  const item = element("article", "work-item feature");
+  item.id = work.id;
+  const title = element("h4", "", work.title);
+  title.id = work.id + "-title";
+  item.setAttribute("aria-labelledby", title.id);
+  const heading = element("div", "feature-info");
+  heading.append(
+    element("p", "work-status", work.status),
+    title,
+    element("p", "feature-subtitle", work.video || work.category === "tool" ? (work.tagline ?? work.subtitle) : work.subtitle),
+    element("p", "feature-summary", work.summary),
+  );
+  item.append(heading);
 
-  const summary = element("summary", "work-summary");
-  const heading = element("span", "work-heading");
-  heading.append(element("strong", "", work.title), element("span", "", work.subtitle));
-  const expand = element("span", "work-expand", "+");
-  expand.setAttribute("aria-hidden", "true");
-  const thumbnail = work.cover ? imageFor(work.cover, "work-thumb") : element("span", "work-fallback");
-  summary.append(thumbnail, heading, element("span", "work-status", work.status), expand);
+  const gallery = work.detail?.gallery ?? [];
+  if (work.video) {
+    const video = workVideo(work);
+    if (work.video.autoplay) video.dataset.autoplay = "true";
+    item.append(video);
+  } else if (work.cover || gallery.length) {
+    const pictures = [...gallery];
+    if (work.cover && !pictures.some(image => image.src === work.cover.src)) {
+      pictures.unshift(work.cover);
+    }
+    if (pictures.length === 1) item.classList.add("compact");
+    item.append(workGallery(pictures));
+  } else {
+    item.classList.add("text-only");
+  }
 
-  const body = element("div", "work-body");
+  item.append(workDescription(work));
+  if (work.video && gallery.length) item.append(workGallery(gallery));
+  if (work.id === "project-moyu" && gallery.length) item.querySelector(".work-gallery").id = "moyu-gallery";
+  return item;
+}
+
+function workDescription(work, heading = "h5") {
   const description = element("div", "work-description");
-  description.append(element("p", "", work.summary));
   if (work.detail?.lead) description.append(element("p", "", work.detail.lead));
   if (work.detail?.sections?.length) {
     const sections = element("div", "work-sections");
     for (const content of work.detail.sections) {
       const section = element("section");
-      section.append(element("h3", "", content.title), element("p", "", content.text));
+      section.append(element(heading, "", content.title), element("p", "", content.text));
       sections.append(section);
     }
     description.append(sections);
   }
-  const actions = element("div", "work-actions");
-  actions.append(actionLinks(work.actions));
-  if (actions.childElementCount) description.append(actions);
-  body.append(description);
+  if (work.actions?.length) {
+    const actions = element("div", "work-actions");
+    actions.append(actionLinks(work.actions));
+    description.append(actions);
+  }
+  return description;
+}
 
-  if (work.detail?.gallery?.length) {
-    const gallery = element("div", "work-gallery");
-    if (work.id === "project-moyu") gallery.id = "moyu-gallery";
-    for (const media of work.detail.gallery) {
-      const figure = element("figure");
-      const image = imageFor(media);
-      const link = linkTo(media.src);
-      if (link) {
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.append(image);
-        figure.append(link);
-      } else {
-        figure.append(image);
+function workGallery(pictures) {
+  const gallery = element("div", "work-gallery");
+  for (const media of pictures) {
+    const figure = element("figure");
+    const image = imageFor(media);
+    const link = linkTo(media.src);
+    if (link) {
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.append(image);
+      figure.append(link);
+    } else {
+      figure.append(image);
+    }
+    if (media.caption) figure.append(element("figcaption", "", media.caption));
+    gallery.append(figure);
+  }
+  return gallery;
+}
+
+function workContent(work) {
+  const body = element("div", "work-body");
+  body.append(workDescription(work, "h3"));
+  if (work.detail?.gallery?.length) body.append(workGallery(work.detail.gallery));
+  return body;
+}
+
+function experienceContent(illustrated = true) {
+  const content = element("div", "experience-content");
+  const bio = element("div", "about-bio");
+  for (const paragraph of profile.about) bio.append(element("p", "", paragraph));
+  const timeline = element("ol", "timeline");
+  timeline.setAttribute("aria-label", "职业与教育时间线");
+  for (const entry of profile.experience) {
+    const item = element("li", "timeline-item");
+    item.append(element("span", "", entry.period));
+    if (illustrated) {
+      item.append(element("h4", "", entry.org), element("strong", "", entry.role));
+    } else {
+      item.append(element("h4", "", entry.org + " · " + entry.role));
+    }
+    if (entry.text) item.append(element("p", "", entry.text));
+    if (illustrated && entry.artwork) {
+      item.dataset.artwork = entry.artwork;
+      item.append(imageFor({ src: "assets/career-" + entry.artwork + ".webp", alt: "" }));
+    }
+    timeline.append(item);
+  }
+  content.append(bio, timeline);
+  return content;
+}
+
+function strengthsContent() {
+  const content = element("div", "strengths-list");
+  for (const strength of profile.strengths) {
+    const card = linkTo(strength.href, "strength") ?? element("article", "strength");
+    card.append(element("h4", "", strength.title), element("p", "", strength.text));
+    content.append(card);
+  }
+  return content;
+}
+
+function renderModules() {
+  const root = document.getElementById("modules");
+  const navigation = document.getElementById("module-nav");
+  const panels = document.getElementById("module-panels");
+  if (!root || !navigation || !panels) return;
+
+  for (const module of modules) {
+    const panel = element("section", "module-panel");
+    panel.id = panelId(module.id);
+    navigation.append(linkTo("#" + panel.id, "", module.navLabel ?? module.label));
+    const heading = element("div", "panel-heading");
+    const title = element("h3", "", module.label);
+    title.id = panel.id + "-title";
+    panel.setAttribute("aria-labelledby", title.id);
+    heading.append(title, element("p", "", module.description));
+    panel.append(heading);
+
+    if (module.category) {
+      const list = element("div", "category-list");
+      const matches = works.filter((work) => work.category === module.category);
+      matches.forEach(work => list.append(createWork(work)));
+      panel.append(list);
+    } else if (module.id === "experience") {
+      panel.append(experienceContent());
+    } else if (module.id === "strengths") {
+      panel.append(strengthsContent());
+    }
+
+    panels.append(panel);
+  }
+  initModuleNavigation(root, navigation);
+}
+
+function connectProjectVideos() {
+  const videos = document.querySelectorAll("#modules .work-video");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  for (const video of videos) {
+    let timer;
+    let started = false;
+    video.addEventListener("play", () => {
+      started = true;
+      for (const other of videos) {
+        if (other !== video) other.pause();
       }
-      if (media.caption) figure.append(element("figcaption", "", media.caption));
-      gallery.append(figure);
-    }
-    body.append(gallery);
-  }
-
-  details.append(summary, body);
-  item.append(details);
-  return { item, details, category: work.category };
-}
-
-function renderWorks() {
-  const list = document.getElementById("works-list");
-  const filter = document.getElementById("works-filter");
-  const archive = document.getElementById("work-index");
-  const indexLabel = archive?.querySelector("summary span");
-  if (!list || !filter) return null;
-  if (archive) {
-    archive.open = false;
-    archive.addEventListener("toggle", () => {
-      if (indexLabel) indexLabel.textContent = archive.open ? "收起作品目录" : "打开作品目录";
     });
+    const visibility = new IntersectionObserver(([entry]) => {
+      clearTimeout(timer);
+      if (!entry.isIntersecting) {
+        video.pause();
+        return;
+      }
+      if (!video.dataset.autoplay || entry.intersectionRatio < .55 || reducedMotion.matches || started) return;
+      timer = setTimeout(() => {
+        if (started || document.hidden || !video.paused || reducedMotion.matches) return;
+        video.muted = true;
+        video.play().catch(() => {});
+      }, 950);
+    }, { threshold: [0, .55] });
+    visibility.observe(video);
   }
-
-  const entries = new Map(works.map((work) => [work.id, createWork(work)]));
-  list.replaceChildren(...Array.from(entries.values(), (entry) => entry.item));
-  const populatedCategories = new Set(works.map((work) => work.category));
-  const options = [{ id: "all", label: "全部" }, ...categories.filter(({ id }) => populatedCategories.has(id))];
-  const buttons = options.map((option) => {
-    const button = element("button", "filter-button", option.label);
-    button.type = "button";
-    button.setAttribute("aria-controls", list.id);
-    button.addEventListener("click", () => select(option.id));
-    return button;
-  });
-
-  function select(category) {
-    for (const entry of entries.values()) {
-      entry.item.hidden = category !== "all" && entry.category !== category;
-    }
-    buttons.forEach((button, index) => {
-      button.setAttribute("aria-pressed", String(options[index].id === category));
-    });
-  }
-
-  function revealHash(hash, focusSummary = false) {
-    let id = hash.slice(1);
-    try {
-      id = decodeURIComponent(id);
-    } catch {
-      return;
-    }
-    const entry = entries.get(id === "moyu-gallery" ? "project-moyu" : id);
-    if (archive && (entry || id === "works")) archive.open = true;
-    if (!entry) return;
-    if (entry.item.hidden) select("all");
-    entry.details.open = true;
-    const target = document.getElementById(id) ?? entry.details;
-    requestAnimationFrame(() => {
-      if (focusSummary) entry.details.querySelector("summary").focus({ preventScroll: true });
-      target.scrollIntoView();
-    });
-  }
-
-  filter.replaceChildren(...buttons);
-  select("all");
-  window.addEventListener("hashchange", () => revealHash(location.hash));
-  document.addEventListener("click", (event) => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (!(event.target instanceof Element)) return;
-    const link = event.target.closest("a[href^='#']");
-    if (!link) return;
-    const focusSummary = link.classList.contains("reel-link") && event.detail === 0;
-    if (focusSummary || link.hash === location.hash) revealHash(link.hash, focusSummary);
-  });
-  revealHash(location.hash);
-  return select;
-}
-
-function renderVideo(selectWorks) {
-  const feature = document.getElementById("video-feature");
-  const video = works.find((work) => work.category === "video" || work.category === "aigc");
-  if (!feature || !video) return;
-
-  const play = video.actions.find(({ href }) => webProtocols.has(parseUrl(href)?.protocol));
-  const media = play
-    ? linkTo(play.href, "video-image")
-    : element("div", "video-image");
-  if (play) media.setAttribute("aria-label", `观看《${video.title}》`);
-  media.append(imageFor(video.hero ?? video.cover));
-
-  const copy = element("div", "video-copy");
-  copy.append(
-    element("h3", "", video.title),
-    element("p", "", video.summary),
-  );
-  const actions = element("div", "work-actions");
-  actions.append(actionLinks(video.actions));
-  if (selectWorks) {
-    const more = linkTo("#works", "", "视频作品");
-    if (more) {
-      more.addEventListener("click", () => selectWorks(video.category));
-      actions.append(more);
-    }
-  }
-  copy.append(actions);
-  feature.replaceChildren(media, copy);
 }
 
 function renderProfile() {
   const role = document.getElementById("profile-role");
-  const intro = document.getElementById("profile-intro");
-  const bio = document.getElementById("bio");
-  const experience = document.getElementById("experience");
-  const footer = document.getElementById("footer-links");
   if (role && profile.role) role.textContent = profile.role;
-  if (intro && profile.intro) intro.textContent = profile.intro;
-  bio?.replaceChildren(...profile.about.map((paragraph) => element("p", "", paragraph)));
-
-  if (experience) {
-    const items = profile.experience.map((entry) => {
-      const item = element("li", "timeline-item");
-      item.append(
-        element("span", "", entry.period),
-        element("h3", "", `${entry.org} · ${entry.role}`),
-        element("p", "", entry.text),
-      );
-      return item;
-    });
-    experience.replaceChildren(...items);
-  }
-
+  const footer = document.getElementById("footer-links");
   if (footer) {
-    const contacts = [
-      { label: profile.email, href: `mailto:${profile.email}` },
+    footer.replaceChildren(actionLinks([
+      { label: profile.email, href: "mailto:" + profile.email },
       profile.bilibili,
       profile.github,
-    ];
-    footer.replaceChildren(actionLinks(contacts, "contact-link"));
+    ], "contact-link"));
   }
 }
 
 renderProfile();
 renderReel();
-initPremiere();
-renderVideo(renderWorks());
+renderModules();
+connectProjectVideos();

@@ -1,0 +1,11 @@
+.shot-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+[data-artwork="market"] { --accent: #ff6d2d; --tint: #a6360a; }
+[data-artwork="arena"] { --accent: #86caff; --tint: #123aa9; }
+[data-artwork="fashion"] { --accent: #ffbce0; --tint: #8d306d; }
+[data-artwork="city"] { --accent: #ffc965; --tint: #8d1612; }

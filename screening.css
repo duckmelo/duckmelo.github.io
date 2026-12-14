@@ -1,0 +1,39 @@
+.reel-seeker {
+  appearance: none;
+  display: block;
+  width: 100%;
+  margin: 0;
+  height: 32px;
+  background: transparent;
+  cursor: ew-resize;
+}
+.reel-seeker::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 1px;
+  background: linear-gradient(90deg,#ed9c75 calc(var(--reel-progress) * 100%),#614b3e calc(var(--reel-progress) * 100%));
+}
+.reel-seeker::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-top: -4px;
+  background: #ffe5c9;
+  box-shadow: 0 0 0 3px #321c13;
+}
+.reel-seeker::-moz-range-track {
+  height: 4px;
+  border-radius: 1px;
+  background: #614b3e;
+}
+.reel-seeker::-moz-range-progress { height: 4px; background: #ed9c75; }
+.reel-seeker::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffe5c9;
+  border: 0;
+  box-shadow: 0 0 0 3px #321c13;
+}
+.reel-seeker:focus-visible { outline-offset: 1px; }
+.reel-position { grid-column: 3; color: #e7c8b1; }
