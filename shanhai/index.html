@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>山海行记 · 南山经 · 五兽寻踪</title><meta name="description" content="沿《山海经》南山首列游历九山，从西海到东海，循着蹄印、波纹与落羽，遇见五只异兽。"><meta name="theme-color" content="#172e2c"><meta property="og:title" content="山海行记 · 南山经 · 五兽寻踪"><meta property="og:type" content="website"><meta property="og:description" content="沿《山海经》南山首列游历九山，从西海到东海，循着蹄印、波纹与落羽，遇见五只异兽。"><meta property="og:image" content="https://duckmelo.github.io/shanhai/assets/card.jpg"><meta property="og:url" content="https://duckmelo.github.io/shanhai/"><link rel="icon" href="./assets/seal.svg"><link rel="preload" href="./assets/wander-b8a15966.js" as="script">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;color:#263c35;font-family:STKaiti,KaiTi,'Kaiti SC',serif;background:#f8f2e7}
+#world,aside{width:100%;height:100%;display:block;position:fixed;inset:0;touch-action:none}#world{cursor:grab}#world:active{cursor:grabbing}
+header,footer,nav,#shots,.tools{display:flex;align-items:center;gap:14px}
+header,footer{position:fixed;left:0;right:0;justify-content:space-between;padding:18px 2.5%;pointer-events:none;transition:opacity .25s}
+header{top:0;background:linear-gradient(#fffbf3ee,#fffbf35e 55%,#fff9ed00)}
+footer{bottom:0;background:linear-gradient(transparent,#0b1f1d88);color:#fff7e2}
+header>*,footer>*{pointer-events:auto}
+b{font-size:clamp(21px,2.07vw,34px);letter-spacing:.1em;font-weight:400;text-shadow:0 1px 4px #fff,0 1px 8px #fff,0 1px 14px #fff}
+header b{background:radial-gradient(ellipse at 38% 50%,#fff9eede 3%,#fff9ef00 70%);padding:11px 26px;margin:-11px -26px;font-weight:600}
+small{display:inline-block;background:#993e26;color:white;letter-spacing:1px;font-size:.55em;padding:.2em .4em;text-shadow:none;vertical-align:middle;border-radius:4px}
+button{color:inherit;background:none;border:0;font:inherit;font-size:clamp(15px,1.36vw,22px);cursor:pointer;padding:.3em .53em;position:relative}
+nav,.tools{background:#fffaeeeb;border-radius:5px;padding:3px;box-shadow:0 2px 12px #242b2915;gap:4px}
+nav button[aria-pressed=true]{color:white;background:#2c463d;border-radius:4px}
+nav button:hover,.tools button:hover{color:#b64523}
+#shots{background:#122d2ad9;padding:5px 7px;border-radius:5px;gap:4px}
+#shots button{font-size:clamp(15px,1.24vw,22px)}#shots button[aria-pressed=true]{background:#faf0dc;color:#28352e;border-radius:3px}
+#shots button:hover{color:#e28b52}
+.tools button{padding:7px;line-height:0}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.quiet :is(header,footer){opacity:0;visibility:hidden}.quiet #hide{visibility:visible}
+.quiet header:has(#hide:focus-visible){opacity:1}
+aside{background:#f8f3e8;display:grid;place-items:center;letter-spacing:.15em;font-size:21px}
+dialog{background:#fcf7ed;color:inherit;border:1px solid #877864;padding:1.6rem 2rem;text-align:center;border-radius:3px;line-height:1.8}
+dialog::backdrop{background:#14272478}dialog button{background:#25453c;color:white;border-radius:3px}
+@media(max-width:680px){header,footer{padding:10px 8px;gap:6px;flex-wrap:wrap}b{display:none}.tools button{padding:6px}#shots{margin:auto}nav{gap:0}nav button{padding:.32em .36em}.hint{display:none}}
+
+#title{position:fixed;left:2.5%;bottom:88px;color:#fff9e8;text-shadow:0 2px 6px #0e2426,0 0 16px #0b2728;pointer-events:none}
+#title h1{font-size:clamp(29px,3vw,54px);margin:0 0 10px;font-weight:400;letter-spacing:.13em}
+#title p{margin:0;font-size:clamp(15px,1.33vw,24px);letter-spacing:.1em}
+#legend{pointer-events:auto;font:16px KaiTi,serif;color:#fff4db;background:#943221ef;border:1px solid #fbe0ad;border-radius:4px;padding:.2em .37em;vertical-align:middle}
+#compass{position:fixed;right:2.5%;top:84px;font-size:16px;color:#293d38;display:flex;flex-direction:column;align-items:center;gap:3px;text-shadow:0 0 6px white,0 0 5px white;pointer-events:none}
+#compass svg{width:52px;height:52px;background:#fff9ecbd;border:1px solid #765e3e7d;border-radius:50%;stroke-width:1}
+.quiet #title,.quiet #compass{display:none}
+footer{padding-top:120px;background:radial-gradient(ellipse 66% 110% at 1% 100%,#051811b5,transparent 90%),linear-gradient(transparent 62%,#091e213d);z-index:1}
+#title{z-index:2}dialog{max-width:min(91vw,505px);text-align:left;line-height:1.75}dialog h3{margin:7px 0;color:#914526;font-weight:400;letter-spacing:.14em}
+dialog p{margin:12px 0}dialog a{color:#395a53;text-decoration-color:#965136}dialog button{display:block;margin:10px auto 0}
+#reading{font-size:19px;color:#294a44}#note{font-size:16px}
+@media(max-width:680px){#title{bottom:69px;left:4%}footer{padding-top:120px}#title p{font-size:14px;letter-spacing:0}#compass{top:73px}#compass svg{width:40px;height:40px}#shots{max-width:98vw;gap:0}#shots button{font-size:14px;padding:.39em}dialog{padding:1em}}
+@media(max-height:500px){#title{bottom:56px}#title p{display:none}header{padding-top:7px}footer{padding-bottom:7px}}
+nav button[aria-pressed=true]:hover{color:#fff}
+#route,#track:not([hidden]){display:flex;align-items:center;gap:14px}
+#course{width:clamp(96px,12vw,234px);cursor:pointer;accent-color:#b44829}
+#journey{background:#933822ed;border:1px solid #ebc4a4b0;padding:.48em .81em;font-size:clamp(15px,1.23vw,22px);border-radius:4px}
+#journey:hover,#legend:hover{background:#b4492a}
+#atlasWhole{padding:.49em .84em;color:#183a36;background:#faf5e8ed;border:1px solid #fff9dc91;border-radius:4px;font-size:clamp(15px,1.2vw,21px)}
+#atlasWhole:hover{background:#fffaf0;color:#95341c}
+#route:has(#track:not([hidden])) #atlasWhole{display:none}
+@media(max-width:735px){#atlasWhole{display:none}}
+#landmark{font-size:clamp(14px,1.23vw,21px)}
+@media(max-width:820px){#track:not([hidden]){position:absolute;bottom:72px;right:11px;background:#1f352cc9;padding:5px 9px;border-radius:4px;gap:4px}}
+@media(max-width:610px){#journey{font-size:14px;padding:.36em}#route{margin:auto}#track:not([hidden]){bottom:111px}#title{bottom:105px}footer{flex-direction:column-reverse}#course{width:75px}#track:not([hidden]){bottom:153px}}
+#shots button:focus-visible,nav button:focus-visible{outline:2px solid #a84223}
+@media(max-width:410px){.tools{gap:0}.tools button{padding:5px}nav button{padding:.32em .31em}}
+@media(max-width:355px){#full{display:none}}
+
+#title{max-width:90vw}
+#compass span{font-size:15px;letter-spacing:1px;color:#213e37;text-shadow:0 0 3px #fff,0 0 5px #fff,0 0 10px #fff}
+#shots{background:#152e2bd1;padding:5px 13px 5px 5px}
+#mode{color:#223931;background:#f8efdc;border-radius:4px;padding:.38em .74em}
+#hints{font-size:15px;letter-spacing:.04em;margin-left:9px}
+#journey{min-width:132px}
+#course{width:clamp(115px,16vw,320px);accent-color:#b14a31}
+#pad{display:none;pointer-events:auto;position:fixed;left:5vw;bottom:204px;border:1px solid #fff9;border-radius:50%;background:#21392f49;touch-action:none;width:84px;height:84px;z-index:5}
+#pad i{background:#fffaddbf;width:28px;height:28px;border-radius:50%}
+@media (pointer:coarse){body:not(.quiet) #pad{display:grid;place-items:center}#hints{display:none}}
+@media(max-width:1050px){header b,#hints{display:none}#shots{padding:4px}}
+@media(max-width:800px){nav{overflow-x:auto;max-width:calc(100vw - 245px);white-space:nowrap;scrollbar-width:none}nav button{padding:.39em}#title p{line-height:1.55}}
+@media(max-width:610px){header{flex-wrap:nowrap}nav{max-width:calc(100vw - 205px)}nav button{font-size:15px}.tools{gap:0}footer{flex-direction:row;flex-wrap:nowrap}#route,#shots{margin:0}#title{bottom:68px}#title p{font-size:13px}#place{font-size:27px}#track:not([hidden]){bottom:137px}#compass{top:68px}#compass svg{width:40px;height:40px}#compass span{font-size:13px}#journey{min-width:102px;height:38px}}
+@media(max-width:610px){nav{max-width:calc(100vw - 194px)}.tools button{padding:5px}}
+#height,#bearing{background:#fffae7ad;padding:2px 6px;border-radius:4px}
+#track[hidden]{display:none}
+@media(min-width:1051px) and (max-width:1220px){nav button{padding:.32em .45em}}
+@media(min-width:801px) and (max-width:1050px){nav button{font-size:15px;padding:.26em .4em}}
+#title h1{text-shadow:0 1px 5px #061715,0 1px 17px #062824}
+#moon[aria-pressed=false] .sol,#moon[aria-pressed=true] .luna{display:none}
+#moon[aria-pressed=true]{background:#263c49;color:#ffeab3;border-radius:4px}
+body.twilight header{background:linear-gradient(#0b2031aa,transparent)}
+body.twilight header b{color:#fff3d3;text-shadow:0 2px 6px #041422;background:none}
+body.twilight header :is(nav,.tools){color:#faf1d9;background:#152733da;box-shadow:0 0 0 1px #dae3c53d}
+body.twilight nav button[aria-pressed=true]{color:#10232d;background:#f2deb6}
+body.twilight :is(#compass span,#compass svg){background:#f8efdabc}
+@media(min-width:1051px) and (max-width:1170px){header{gap:4px}nav button{font-size:15px}.tools{gap:0}}
+@media(max-width:800px){nav{max-width:calc(100vw - 252px)}.tools{gap:0}}
+@media(max-width:610px){header{gap:5px}.tools button{padding:5px}nav{max-width:calc(100vw - 205px)}.tools svg{width:17px;height:17px}}
+@media(min-width:801px){nav{overflow-x:auto;white-space:nowrap;scrollbar-width:thin}nav button{padding:.39em .47em}.tools{flex-shrink:0}header b{flex-shrink:0}}
+@media(max-width:1210px){header b{display:none}}
+aside{z-index:8;isolation:isolate;text-align:center;transition:opacity .55s;overflow:hidden}
+aside::before{content:'';position:absolute;inset:-1.5%;z-index:-2;background:center / cover no-repeat url(./assets/valley.webp);opacity:.69}
+aside::after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 52% 81% at 50% 49%,#fffaf0f9 6%,#fffaf0d9 35%,transparent 100%),linear-gradient(180deg,#f7f4eb8c,transparent 58%,#eceadca8)}
+aside span{display:inline-block;font-size:15px;letter-spacing:.04em;border:1px solid #fff1d2c7;outline:2px solid #a0432b;padding:4px 7px;background:#a0432b;color:#fff4da;transform:rotate(-3deg);border-radius:1px}
+aside strong{display:block;font-weight:400;font-size:clamp(50px,7vw,98px);margin:30px 0 11px;letter-spacing:.16em;text-indent:.16em;color:#162e28}
+aside p{font-size:clamp(14px,1.3vw,19px);color:#445247;margin:0}
+#inkLine{width:205px;height:2px;margin:6.4vh auto 1em;background:#b8aa915e}
+#inkLine i{display:block;width:100%;height:100%;background:#92361e;transform:scaleX(.04);transform-origin:left center;transition:transform .75s}
+#phase{font-size:15px;color:#3a4639;letter-spacing:.18em}
+body[data-ready] aside{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){aside,#inkLine i{transition:none}}
+@media(min-width:801px){
+  header{padding-top:clamp(7px,1.3vh,16px)}
+  nav button{padding-block:.32em}
+  header nav,header .tools{background:#fffaeef0;box-shadow:0 2px 9px #2518071a}
+  #compass{top:clamp(64px,8.5vh,94px)}
+}
+#atlas{width:fit-content;max-width:96vw;max-height:95dvh;padding:14px 20px 18px;background:#faf5e8;border:1px solid #847252;box-shadow:inset 0 0 34px #95632d24;scrollbar-width:thin}
+#atlas [hidden],#moreEast:empty{display:none!important}
+#atlas p{font-size:15px;line-height:1.55;margin:.32em 0;color:#415945}
+#atlas button,#helpBook button{margin:0;line-height:1.3;border-radius:3px}
+#atlas a,#helpBook a{text-underline-offset:3px}
+.topline{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:14px;padding-bottom:10px;background:#faf5e8;box-shadow:0 -16px #faf5e8;border-bottom:1px solid #ae946854}
+.topline h2,#helpBook h2{margin:0;font-size:23px;font-weight:400;letter-spacing:3px}
+#atlasClose{font-size:16px;background:transparent;color:#7f3b2a}
+#atlasClose:hover{background:#ecdcca}
+#sheets,#layers{display:flex;align-items:center;background:#ede6d7;border-radius:4px;padding:3px;gap:3px}
+#sheets button,#layers button,#choice button,#moreEast button{color:#224639;background:transparent;font-size:16px;padding:.4em .8em;white-space:nowrap}
+#layers{margin-bottom:8px}#layers button{font-size:15px;flex:1;padding:.42em .22em}
+#sheets button:hover,#layers button:hover{background:#e5d6be}
+:is(#sheets,#layers) button[aria-pressed=true],:is(#sheets,#layers) button[aria-pressed=true]:hover{background:#234c42;color:white}
+#atlasBody{display:flex;align-items:center;gap:20px;padding-top:14px;--paper:min(96vw - 357px,73dvh,720px)}
+#places{width:278px}
+#places h3{margin:6px 0 5px;padding-top:5px;border-top:1px solid #bca98970;font-size:16px}
+#choice{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px 4px}
+#choice button,#moreEast button{background:#eee8d8;padding:.51em .08em;font-size:15px}
+#choice .courseStop{color:#87331d;background:#f2e0cd}
+#paper,#overviewBox{position:relative;box-shadow:0 0 3px #6a584688;line-height:0}
+#paper{width:var(--paper)}
+#chart,#overview{display:block;width:100%;height:auto;cursor:crosshair}
+#pin,#allPin{position:absolute;width:18px;height:18px;border:3px solid #aa2c19;border-radius:50%;box-shadow:0 0 0 3px #fff6dbcc;translate:-50% -50%;pointer-events:none}
+#pin:before,#allPin:before{content:'';position:absolute;top:-15px;left:1px;background:#a32b17;width:10px;height:11px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+#atlas .labels button{position:absolute;translate:-50% -50%;margin:0;padding:5px 8px;white-space:nowrap;line-height:1;font-size:clamp(13px,1.08vw,17px);background:#193c31ed;box-shadow:0 0 0 1px #fff8df88,0 2px 6px #102f2f47}
+#atlas .labels .summit{background:#933b26}
+#atlas button:focus-visible{outline:2px solid #a84223;outline-offset:2px}
+#choice button:hover,#moreEast button:hover,#atlas .labels button:hover{background:#943921;color:white}
+.direction,.scale,.ocean,#outside,.riverName{position:absolute;pointer-events:none;line-height:1;color:#173b36;font-size:15px;text-shadow:0 0 2px #fff,0 0 6px #fff6dd}
+.direction{right:4%;top:4%;display:grid;justify-items:center;gap:2px}
+.direction:after{content:'';width:14px;height:23px;background:linear-gradient(to right,#943925 50%,#da805d 50%);clip-path:polygon(50% 0,100% 100%,50% 75%,0 100%)}
+.scale{left:4%;bottom:4%;width:12.5%;white-space:nowrap;border-bottom:2px solid #173b36;padding:3px 0;text-align:center}
+.ocean{left:4%;top:49%;writing-mode:vertical-rl;letter-spacing:.45em;font-size:21px;color:#fffbdf;text-shadow:0 1px 5px #1f4a44}
+.riverName{translate:-50% -50%;font-size:13px;color:#06434a;background:#fff8e4db;padding:3px;border-radius:2px;white-space:nowrap}
+#outside{right:3%;bottom:3%;padding:7px;background:#fff7e2e8;border-radius:2px}
+#atlas .guide{font-size:14px;color:#5a6252;margin:8px 0 0;letter-spacing:.015em}
+#atlas .sheet{width:var(--paper)}
+#mountainRange{width:min(87vw,1120px)}
+#scrollEast{overflow:auto;scrollbar-width:thin;scrollbar-color:#887550 #e3dbc6;overscroll-behavior-x:contain}
+#overviewBox{min-width:880px}
+#rangeMarks button{font-size:15px}
+#atlas .rangeTitle{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:11px 0 9px}
+#rangeLocation{color:#923e24;white-space:nowrap}
+#chapterList{display:grid;grid-template-columns:repeat(3,1fr);gap:0 18px;border-top:1px solid #ae946854;margin:10px 0}
+#chapterList button{padding:9px 5px;background:none;color:#783b2d;text-align:left;border-bottom:1px solid #ae946854;font-size:18px;letter-spacing:1px}
+#chapterList span:first-child{color:#805830;margin-left:10px;font-size:14px;letter-spacing:0}
+#chapterList span:last-child{display:block;color:#264138;letter-spacing:0;font-size:15px;margin-top:3px}
+#chapterList button:hover{background:#f0e2cd}
+#moreEast{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}
+#moreEast button{padding:.44em .76em}
+#rapidViews{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:11px 0 14px}
+#rapidViews b{font-size:15px;letter-spacing:.12em;color:#913e25;padding-right:.8em}
+#rapidViews button{font-size:15px;border:1px solid #67817747;background:#e2e8dd;color:#214c46;padding:.4em .78em}
+#rapidViews button:hover,#rapidViews button:focus-visible{background:#27574d;color:white}
+#atlas .scrollHint{display:none}
+#helpBook{max-width:min(94vw,560px);max-height:91dvh;scrollbar-width:thin}
+#helpBook p{margin:7px 0;line-height:1.63}
+#helpBook h3{margin:15px 0 5px;border-top:1px solid #87786447;padding-top:9px;letter-spacing:.07em}
+#helpBook .sources{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:7px}
+#helpBook #showRange{font-size:16px}
+#helpBook #close{margin:14px auto 0}
+@media(min-width:801px) and (max-height:720px){
+ #places h3{margin:3px 0;padding-top:3px}
+ #choice button{padding:.26em .15em}
+ #atlasBody{--paper:min(96vw - 357px,74dvh,720px)}
+}
+@media(max-width:1020px){#atlas .scrollHint{display:inline}}
+@media(max-width:800px){
+ #atlas{padding:12px}
+ #atlasBody{flex-direction:column;gap:10px;--paper:min(96vw - 35px,590px)}
+ #places{width:var(--paper)}
+ #choice{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #choice button{font-size:14px;padding:.5em 0}
+ #atlas .labels button{padding:5px 6px}
+ #chapterList{grid-template-columns:repeat(2,1fr)}
+ #layers{margin-bottom:5px}
+ .topline{gap:4px}
+ #atlas p{font-size:14px}
+}
+@media(max-width:560px){
+ #atlas{padding:10px}
+ #atlasBody{--paper:calc(96vw - 28px);padding-top:10px}
+ .topline h2{display:none}
+ #sheets button,#atlasClose{font-size:15px}
+ #sheets button{padding:.4em .59em}
+ #atlas .labels button{padding:5px;font-size:13px}
+ #choice{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #choice button{font-size:13px}
+ #mountainRange{width:calc(96vw - 28px)}
+ #chapterList{grid-template-columns:1fr}
+ #chapterList button{display:grid;grid-template-columns:39px 64px 1fr;align-items:center;line-height:1.55;padding:9px 2px;font-size:16px}
+ #chapterList span:first-child{margin:0;font-size:13px}
+ #chapterList span:last-child{margin:0;font-size:13px}
+ .scale{font-size:12px}.ocean{font-size:15px}
+ #outside{top:3%;left:3%;right:auto;bottom:auto;font-size:13px}
+ #paper .direction{top:3%;font-size:13px}
+ #atlas .rangeTitle{gap:3px}
+}
+@media(max-width:355px){
+ #choice{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #atlas .labels button{font-size:12px}
+}
+</style><style>/* 纸上寻踪。框景与原有游览控件分层，所有笔墨仍由同一台山中相机绘制。 */
+#trailMark[hidden],#film[hidden],body.quiet :is(#trailMark,#trailBook){display:none!important}
+body.inStory :is(#trailBook,#title,#compass,#pad,header,footer){opacity:var(--walk,0)!important;pointer-events:none!important;transition:none!important}
+#passage{pointer-events:none;position:fixed;inset:0;width:100%;height:100%;z-index:11}
+#film::before,.filmbar{opacity:var(--cinema,0)}
+#trailBook,#trailMark,#film,#beasts{font-family:STKaiti,KaiTi,'Kaiti SC','FangSong',serif}
+#trailBook{display:flex;align-items:center;gap:.45em;position:fixed;left:2.55%;top:clamp(74px,10.7vh,103px);z-index:3;letter-spacing:.13em;background:#faf5e8ed;color:#2d3f37;box-shadow:0 2px 12px #242b2924;border:1px solid #fff9eb96;border-radius:4px;padding:.42em .74em;font-size:clamp(16px,1.35vw,23px)}
+#trailBook:hover,#trailBook:focus-visible{background:#fffaee;color:#aa412a}
+#trailBook svg{stroke:#a6422e;width:1.37em;height:1.37em;stroke-width:2.35}
+#trailBook span{font-size:.77em;letter-spacing:.05em;padding-left:.6em;border-left:1px solid #9a8d7a80;color:#8f412d}
+#trailMark{position:fixed;transform:translate(-50%,-50%);width:64px;height:64px;z-index:4;padding:0;touch-action:manipulation;cursor:pointer}
+#trailMark span{position:absolute;inset:10px;display:grid;place-items:center;background:radial-gradient(ellipse at 38% 36%,#b4482a,#7e2014ee);border:1.2px solid #ffeed5;box-shadow:0 2px 9px #24130869,0 0 0 3px #97391c99;border-radius:50% 46% 52% 47%;color:#fff3dc;transition:scale .22s}
+#trailMark svg{width:72%;height:72%;stroke-width:2.3}
+#trailMark:hover span{scale:1.1}
+#trailMark i{position:absolute;inset:4px;border-radius:50%;border:1px solid #fff8d5cc;box-shadow:0 0 6px #9c3c1b96;animation:echo 2.4s ease-out infinite;z-index:-1}
+#trailMark[data-kind=look] i{background:conic-gradient(#f9dc91 var(--look,0deg),transparent 0);animation:none}
+#trailMark[data-kind=feather] svg{animation:drift 3s ease-in-out infinite}
+#trailMark[data-kind=maple] svg{animation:drift 2s .5s ease-in-out infinite}
+#trailMark[data-kind=ring] i{transform:rotateX(58deg) translateY(28px);animation-duration:1.7s}
+#trailMark em{position:absolute;left:50%;top:103%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#102820d6 13%,#102820d6 87%,transparent);padding:.32em 1.5em;color:#fffae5;text-shadow:0 1px 3px #1a1108;font-style:normal;font-size:clamp(16px,1.26vw,23px);letter-spacing:.1em;white-space:nowrap;line-height:1.1}
+@keyframes echo{from{opacity:1;scale:.76}to{opacity:0;scale:1.78}}
+@keyframes drift{0%,100%{transform:rotate(-12deg) translateY(-2px)}50%{transform:rotate(15deg) translateY(2px)}}
+#beasts{max-width:min(660px,94vw);width:100%;max-height:90dvh;padding:1.35em 1.8em;line-height:1.45;background:linear-gradient(109deg,#fffdf4,#f7efdc);border:1px solid #a69272;outline:1px solid #ab946e69;outline-offset:-7px;box-shadow:0 20px 70px #11262046;color:#213d36}
+#beasts::backdrop{background:#0d25237a;backdrop-filter:blur(3px)}
+#beasts .booktop,#beasts .row{display:flex;gap:14px;align-items:center}
+#beasts .booktop{justify-content:space-between;font-size:26px;letter-spacing:.1em;padding:3px 0 .58em}
+#beasts .booktop span{color:#fff7e2;background:#a23a26;font-size:.57em;vertical-align:middle;border-radius:2px;padding:4px 5px}
+#beasts button{font-size:16px;white-space:nowrap;letter-spacing:.075em}
+#beasts #fold,#beasts [data-watch]{color:#923b26;background:transparent}
+#beasts .row{border-top:1px solid #87775954;padding:1em .08em}
+#beasts .row svg{width:36px;height:36px;flex-shrink:0;stroke:#9c452f;stroke-width:2.1}
+#beasts .row>div:nth-child(2){flex:1}
+#beasts .go{display:flex;align-items:center;justify-content:end;gap:5px}
+#beasts .beastWhere{font-size:21px;letter-spacing:.048em}
+#beasts .beastWhere span{font-size:15px;color:#99402a;margin-left:12px;white-space:nowrap}
+#beasts .desc,#beasts .booknote{font-size:15px;color:#53625b;margin-top:.32em;line-height:1.55}
+#beasts .booknote{border-top:1px solid #87775954;padding-top:1em}
+#beasts button:hover,#beasts button:focus-visible{color:#fff!important;background:#943921!important}
+#film{position:fixed;isolation:isolate;inset:0;z-index:10;touch-action:none;user-select:none;--here:0;--read:0;--cinema:0;color:#25332e}
+#film::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#0b201e73,transparent 11%,transparent 93%,#0b201e20)}
+#film .chapter{opacity:var(--here);position:absolute;left:4.7%;bottom:8%;color:#fff8e4;text-shadow:0 0 7px #122321,0 2px 11px #1a1f15,0 0 26px #03160d;font-size:clamp(28px,3vw,54px);letter-spacing:.14em}
+#film .chapter i{font-size:.54em;display:block;font-style:normal;letter-spacing:.21em;margin:.55em 0 0 .12em}
+#film .rub{opacity:var(--read);position:absolute;right:0;top:0;width:42%;height:100%;background:linear-gradient(90deg,transparent 0,#f6eed934 13%,#fbf4dfb8 33%,#fdf7e9ef 51%,#f7efdbf7 100%);pointer-events:none}
+#film .scroll{position:absolute;right:5.2vw;top:16.5%;display:flex;flex-direction:column;writing-mode:vertical-rl;align-items:flex-start;height:67%;font-family:KaiTi,STKaiti,'Kaiti SC','FangSong',serif}
+#film .beastname{display:flex;align-items:center;gap:2.3vh;margin-left:2.45vw}
+#film .beastname strong{font-weight:500;line-height:1;letter-spacing:.14em;font-size:min(6vw,10.2vh);color:#182a26}
+#film .beastname i{background:#a33822;border-radius:4px 2px;color:#fff4db;font-style:normal;font-size:min(1.38vw,2.4vh);line-height:1.17;padding:.27em .15em;letter-spacing:.14em;box-shadow:inset 0 0 0 1px #b53c25,inset 0 0 0 2px #fff2ca9c;transform:rotate(3deg)}
+#film .original{line-height:1.76;font-size:min(1.84vw,3.54vh);letter-spacing:.12em;height:61vh;margin-top:.32em;line-break:strict;text-align:start}
+#film .source{height:auto;white-space:nowrap;font-size:min(1.23vw,2.57vh);line-height:1.47;letter-spacing:.095em;color:#8b3622;margin:1vh 1.8vw 0 0;border-right:1px solid #a64e3866;padding-right:1.04vw}
+#film .filmbar{position:absolute;bottom:3.75%;right:3.05%;display:flex;align-items:center;gap:4px;padding:3px;color:#fff8df;text-shadow:0 1px 6px #102826;background:#172b27b8;border-radius:4px;z-index:3}
+#film button{font-size:clamp(15px,1.21vw,22px);padding:.37em .78em;letter-spacing:.08em;border-radius:2px}
+#film button:hover,#film button:focus-visible{background:#fff5da;color:#1b332f}
+@media (max-aspect-ratio:1029/1000){
+ #film .rub{left:0;top:auto;bottom:0;width:100%;height:48%;background:linear-gradient(0deg,#f9f2dfff 0%,#fcf5e5f7 67%,#fcf6e68a 84%,transparent 100%)}
+ #film .scroll{writing-mode:horizontal-tb;left:7%;right:7%;top:25%;height:auto;display:block}
+ #film .beastname{margin-left:0;display:inline-flex;gap:1em}
+ #film .beastname strong{font-size:min(8.7vw,5.4vh)}
+ #film .beastname i{font-size:min(3.35vw,2vh);padding:.21em .33em}
+ #film .original{height:auto;font-size:min(4.5vw,2.6vh);letter-spacing:.035em;line-height:1.64;margin-top:.65em}
+ #film .source{width:auto;font-size:min(3.55vw,2.07vh);margin:.63em 0 0;border:none;padding:0}
+ #film .filmbar{bottom:2.3%;right:6%}
+ #film .chapter{bottom:15%}
+}
+@media(max-width:610px){
+ #beasts{padding:1.2em .95em}#beasts .row{gap:.65em;padding:.71em 0}#beasts .row svg{width:25px;height:25px}
+ #beasts .go{flex-direction:column}#beasts .beastWhere{font-size:17px}
+ #beasts .beastWhere span,#beasts .desc,#beasts .booknote{font-size:14px}#beasts .beastWhere span{display:block;margin-left:0}
+ #trailBook{top:64px;left:12px}#film button{padding:.32em .48em}
+}
+@media(prefers-reduced-motion:reduce){#trailMark i,#trailMark svg{animation:none!important}}
+
+@media (min-width:650px) and (max-height:700px){
+ #beasts{padding:1em 1.65em;max-height:95dvh}
+ #beasts .booktop{font-size:23px;padding:1px 0 .45em}
+ #beasts .row{padding:max(4px,calc((95dvh - 423px)/10)) .1em}
+ #beasts .beastWhere{font-size:19px}
+ #beasts .booknote{padding-top:.6em}
+}
+
+#screenAll{margin-left:auto;background:#a1422c}
+#beasts .booktop{justify-content:flex-start}
+@media (max-width:535px){
+ #beasts .booktop{font-size:20px;gap:4px;letter-spacing:.03em}
+ #beasts .booktop button{font-size:14px}
+ #beasts .booktop span{display:none}
+}
+@media (max-height:480px) and (min-aspect-ratio:103/100){
+ #film .scroll{top:12%;height:72%}
+ #film .original{font-size:min(2.42vw,4.27vh);height:68vh;line-height:1.55;letter-spacing:.045em}
+ #film .source{font-size:min(1.7vw,3.2vh);margin-right:1vw}
+ #film .filmbar{bottom:2.1%}#film button{font-size:14px}
+}</style><style>aside::before{opacity:.94;inset:0}aside::after{background:radial-gradient(ellipse 42% 77% at 50% 49%,#fffaf0f5 4%,#fffaf0cf 36%,transparent 99%)}@media(max-aspect-ratio:4/5){aside::before{background-image:url(./assets/valley-tall.webp)}aside::after{background:radial-gradient(ellipse 75% 57% at 50% 49%,#fffaf0f5 4%,#fffaf0d0 40%,transparent 100%)}}#phase{min-height:24px;line-height:1.55}.sidevisit{padding-top:.8em;border-top:1px solid #87786447}.sidevisit a,.tryagain{color:#8e341c}.tryagain{display:block;font:16px/2.5 sans-serif}aside>div{max-width:92vw}</style></head>
+<body><canvas id="world" aria-label="南山经三维山水，可拖动旋转，滚轮缩放"></canvas>
+<header><b>山海行记 <small>南山篇</small></b>
+<nav aria-label="观景地"><button data-view="15">丹崖</button><button data-view="12">松崖</button><button data-view="0">西海</button><button data-view="28">招摇</button><button data-view="1">迷谷</button><button data-view="2">桂径</button><button data-view="3">天门</button><button data-view="16">育沛洲</button><button data-view="4">玉瀑</button><button data-view="27">丽𪊨源</button><button data-view="18">棪岭</button><button data-view="6">堂庭</button></nav>
+<div class="tools">
+<button id="moon" title="月夜 N" aria-label="月夜" aria-pressed="false"><svg viewBox="0 0 24 24"><g class="luna"><path d="M20 14a8.8 8.8 0 0 1-10-11A9.2 9.2 0 1 0 20 14Z"/><path d="M17 3v6m-3-3h6"/></g><g class="sol"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></g></svg></button>
+<button id="map" title="舆图 M · 西段详图与鹊山全图" aria-label="东行图"><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg></button><button id="reset" title="复位 R" aria-label="复位"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v7h7"/></svg></button>
+<button id="help" title="操作" aria-label="操作"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12 12 14M12 17v.2"/></svg></button>
+<button id="full" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+<button id="hide" title="藏起界面 H" aria-label="藏起或显示界面"><svg viewBox="0 0 24 24"><path d="M1 12Q12 -4 23 12Q12 28 1 12Z"/><circle cx="12" cy="12" r="4"/></svg></button></div></header>
+<div id="title"><h1><span id="place"></span> <button id="legend">经注</button></h1><p id="verse"></p></div>
+<div id="compass"><svg viewBox="-25 -25 50 50"><g id="needle"><path d="M-5 2L0 -21 5 2 0 -1Z" fill="#ad3022" stroke="#ad3022"/><path d="M-5 2L0 21 5 2 0 -1Z" fill="#24423e"/></g></svg><span id="bearing"></span><span id="height"></span></div>
+<div id="pad" aria-label="移动"><i></i></div>
+<footer><div id="shots"><button id="mode" title="切换贴地与飞行 G">御风</button><span id="hints">WASD 移动　Q 降 E 升　Shift 加速　拖动环视</span></div>
+<div id="route"><div id="track" hidden><span id="landmark"></span><input aria-label="游览进度" id="course" type="range" min="0" max="1000" value="0"></div><button id="atlasWhole">鹊山全图</button><button id="journey" title="从西海至堂庭  ·  88 秒">▷ 御风东行</button></div></footer>
+<dialog id="helpBook" aria-label="经注与操作">
+<h2>南山经 <small>鹊山一列</small></h2>
+<h3>经文所记</h3>
+<p>招摇临西海，山中有桂、金玉、祝余、迷谷与白耳狌狌。丽𪊨之水发源于此，西流入海，水中有育沛。往东三百里是堂庭，山中多棪木、白猿、水玉和黄金。</p>
+<p>再往东，经杻阳可见怪水东流。青丘的英水和箕尾的汸水都向南流，各有归处。</p>
+<h3>画中山水</h3>
+<p>本卷按鹊山首列的逐站里数压缩地形。按 Y 看招摇山的泉湖，水从这里向西流过玉瀑、育沛洲与天门，过招摇瀑口入海。南坡另有一支石溪汇入干流。</p>
+<p>堂庭以东，怪水向东入宪翼之水，英水向南入即翼之泽，汸水向南入淯。高湖、瀑布、石梁、棪岭、晶潭、各河具体形态以及宪翼和淯的后续走向均为场景设计。在鹊山全图中可直达怪水、英水和即翼之泽的近岸。</p>
+<div class="sources"><a target="_blank" rel="noopener" href="https://zh.wikisource.org/zh-hans/山海經/南山經#南山经之首">《南山经》与郭璞注 ↗</a><button id="showRange">查山序与里数</button></div>
+<h3 id="controls">游览操作</h3>
+<p>拖动环视，滚轮或双指推拉，右键拖动平移。<br>WASD 或方向键移动，Shift 疾行，Q 降 E 升。<br>G 切换御风与贴地。按 3 到桂径，按住 W 循径东行。<br>空格启停从西海到堂庭的巡游，拖动可接管镜头。<br>K 青丘枫下，M 舆图，Y 丽𪊨源，Z 招摇，R 西海，0 松崖。<br>N 切换昼夜，H 藏起或恢复界面。</p>
+<p><label><input id="steadyQuality" type="checkbox"> 移动时也使用多重采样抗锯齿</label></p>
+<p class="sidevisit">封面取景　<a href="./songya/">松崖望英水 ↗</a></p><button id="close">继续观景</button></dialog>
+<dialog id="atlas" aria-label="南山经舆图">
+<div class="topline"><h2>南山经 <small>舆图</small></h2>
+<div id="sheets" role="group" aria-label="选择舆图"><button id="zoomLocal">西段详图</button><button id="zoomOut">鹊山全图</button></div>
+<button id="atlasClose" aria-label="合上舆图">合卷 ×</button></div>
+<div id="atlasBody">
+ <div class="sheet"><div id="paper">
+   <canvas id="chart" width="640" height="640" aria-label="招摇至堂庭地形，北在上，东在右"></canvas>
+   <div class="ocean">西海</div><div class="scale">250 米</div><div class="direction">北</div>
+   <div id="marks" class="labels"></div><div id="pin"></div>
+   <div id="outside">当前位置在图东，见鹊山全图 →</div>
+ </div>
+ <p class="guide">北上东右 · 纵横各 2 千米。朱圈示位置与朝向，点地面飞抵。</p>
+ </div>
+ <div id="places">
+   <div id="layers" role="group" aria-label="路线"><button data-layer="water">水系</button><button data-layer="walk">山径</button><button data-layer="fly">御风</button></div>
+   <p id="layerCaption"></p>
+   <h3>观景地</h3><div id="choice"></div>
+ </div>
+</div>
+<div id="mountainRange" hidden>
+ <p class="rangeTitle"><span>西海至东海 · 北上东右 · 全长约 12.1 千米</span><span id="rangeLocation"></span></p>
+ <div id="scrollEast" tabindex="0" aria-label="横向浏览全图">
+  <div id="overviewBox">
+   <canvas id="overview" width="1455" height="240" aria-label="从招摇到箕尾的山系与河流"></canvas>
+   <div class="riverName" style="left:6.5%;top:70%">丽𪊨</div>
+   <div class="riverName" style="left:41.5%;top:69%">怪水</div>
+   <div class="riverName" style="left:50.5%;top:77%">宪翼之水</div>
+   <div class="riverName" style="left:80.5%;top:65%">英水</div>
+   <div class="riverName" style="left:78.5%;top:86%">即翼之泽</div>
+   <div class="riverName" style="left:92.5%;top:65%">汸水</div>
+   <div class="riverName" style="left:89%;top:89%">淯</div>
+   <div id="rangeMarks" class="labels"></div><div id="allPin"></div>
+  </div>
+ </div>
+ <p class="guide"><span class="scrollHint">左右滑动全图。</span>点山名观景，点地面飞抵。朱圈示朝向，青线示水系。以下按经文逐站东行。</p>
+ <div id="chapterList"></div>
+ <div id="rapidViews" aria-label="临水观瀑"><b>溪涧五景</b></div>
+ <div id="moreEast"></div>
+ <p class="guide">本卷按经文逐条列出的九处山名、合计 2700 里排布，每 300 里折合图中 1250 米。篇末总记十山、2950 里，两处记载有出入。<a target="_blank" rel="noopener" href="https://zh.wikisource.org/zh-hans/山海經/南山經#南山经之首">核对原文 ↗</a></p>
+</div>
+</dialog>
+<aside aria-label="正在展开山卷"><div>
+<span>南 山 经</span><strong>山海行记</strong>
+<p>南 山 九 境　·　五 兽 寻 踪</p>
+<div id="inkLine"><i></i></div><div role="status" id="phase">展卷</div>
+</div></aside>
+<noscript><p style="position:fixed;inset:0;background:#f8f3e8;color:#182921;z-index:99;padding:2em">游览需要 JavaScript 和 WebGL 2，请在支持它们的浏览器中打开。</p></noscript><script>(async function(){
+'use strict';
+const spec={"main":true,"base":"./assets/","js":"wander-b8a15966.js","parts":[{"name":"nanshan-a4319400-01.bin","size":720000},{"name":"nanshan-a4319400-02.bin","size":720000},{"name":"nanshan-a4319400-03.bin","size":720000},{"name":"nanshan-a4319400-04.bin","size":720000},{"name":"nanshan-a4319400-05.bin","size":720000},{"name":"nanshan-a4319400-06.bin","size":720000},{"name":"nanshan-a4319400-07.bin","size":720000},{"name":"nanshan-a4319400-08.bin","size":720000},{"name":"nanshan-a4319400-09.bin","size":720000},{"name":"nanshan-a4319400-10.bin","size":720000},{"name":"nanshan-a4319400-11.bin","size":720000},{"name":"nanshan-a4319400-12.bin","size":720000},{"name":"nanshan-a4319400-13.bin","size":720000},{"name":"nanshan-a4319400-14.bin","size":720000},{"name":"nanshan-a4319400-15.bin","size":720000},{"name":"nanshan-a4319400-16.bin","size":720000},{"name":"nanshan-a4319400-17.bin","size":720000},{"name":"nanshan-a4319400-18.bin","size":83097}]},caption=document.querySelector(spec.main?'#phase':'#status'),bar=document.querySelector('#inkLine i');
+function status(msg){caption.textContent=msg}
+function failure(msg){
+  status(msg);const restart=document.createElement('a');restart.textContent='重新打开';restart.href=location.href.split('#')[0]+location.hash;restart.addEventListener('click',e=>{e.preventDefault();location.reload()});
+  restart.className='tryagain';caption.append(restart)
+}
+if(!window.WebGL2RenderingContext||!window.DecompressionStream||!window.HTMLDialogElement||!HTMLDialogElement.prototype.showModal){failure('请用新版 Chrome、Edge 或 Safari 浏览器打开。');return}
+const check=document.createElement('canvas').getContext('webgl2');
+if(!check){failure('请开启浏览器硬件加速，或在电脑上打开。');return}
+check.getExtension('WEBGL_lose_context')?.loseContext();
+const parts=spec.parts,buffers=Array(parts.length),total=parts.reduce((n,f)=>n+f.size,0);
+let loaded=0,next=0,stopped=false;
+function refresh(){
+  let k=loaded/total;
+  if(bar)bar.style.transform='scaleX('+(.018+.472*k)+')';
+  status((spec.main?'载入山川':'载入青丘')+'　'+Math.round(k*100)+'%')
+}
+async function loadPiece(index){
+  const item=parts[index];for(let n=0;n<3;n++){
+    const c=new AbortController(),timer=setTimeout(()=>c.abort(),45000);
+    try{
+      const r=await fetch(spec.base+item.name,{signal:c.signal,cache:n?'reload':'default'});
+      if(!r.ok)throw Error('HTTP '+r.status);
+      const buf=await r.arrayBuffer();
+      if(buf.byteLength!==item.size)throw Error('incomplete');
+      buffers[index]=buf;loaded+=item.size;if(!stopped)refresh();return
+    }catch(err){
+      if(n===2)throw err;
+      await new Promise(resolve=>setTimeout(resolve,700*(n+1)))
+    }finally{clearTimeout(timer)}
+  }
+}
+async function worker(){while(!stopped&&next<parts.length)await loadPiece(next++)}
+try{
+  refresh();await Promise.all(Array.from({length:5},worker));
+  status('展卷');const data=new Blob(buffers);buffers.length=0;
+  let pack=await new Response(data.stream().pipeThrough(new DecompressionStream('gzip'))).json();
+  for(const key of (spec.main?['RANGES','CLOUD','INK','TIMBER','SHRUBS']:['APP_DATA'])){
+    if(!pack[key])throw Error('Missing asset');window[key]=pack[key]
+  }
+  pack=null;
+  if(bar){bar.parentElement.style.background='linear-gradient(to right,#92361e 50%,#b8aa915e 50%)';bar.style.width='50%';bar.style.marginLeft='50%';bar.style.transform='scaleX(.02)'}
+  status(spec.main?'调墨':'入青丘，望英水…');
+  const app=document.createElement('script');app.src=spec.base+spec.js;
+  await new Promise((ok,bad)=>{app.onload=ok;app.onerror=bad;document.body.appendChild(app)})
+}catch(e){stopped=true;failure('山卷未载完，请检查网络再试。');console.error(e)}
+})();</script></body></html>

@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>山海行记 · 松崖望英水</title><meta name="description" content="在青丘松崖俯瞰英水，拖动机位，看九尾狐与远处的蛊雕。"><meta name="theme-color" content="#172e2c"><meta property="og:title" content="山海行记 · 松崖望英水"><meta property="og:type" content="website"><meta property="og:description" content="在青丘松崖俯瞰英水，拖动机位，看九尾狐与远处的蛊雕。"><meta property="og:image" content="https://duckmelo.github.io/shanhai/assets/card.jpg"><meta property="og:url" content="https://duckmelo.github.io/shanhai/songya/"><link rel="icon" href="../assets/seal.svg"><link rel="preload" href="../assets/overlook-87a894ec.js" as="script">
+<style>*{box-sizing:border-box}body{display:grid;place-items:center;margin:0;height:100dvh;background:#0e1b19;color:#fff4db;font-family:KaiTi,serif}canvas{cursor:grab;touch-action:none;display:block;width:min(100vw,calc(100dvh * var(--ar,1.7778)));height:auto}aside{position:fixed;bottom:2vh;display:flex;align-items:center;gap:12px;padding:8px 13px;background:#0d2120da;border:1px solid #ead3a454}button{border:none;background:none;color:inherit;padding:5px;font:inherit;cursor:pointer}button[aria-pressed=true]{color:#ffcb8c;border-bottom:1px solid}aside[hidden]{display:none}#status{position:fixed}strong{font-weight:400;color:#f4d197;letter-spacing:2px}aside{max-width:96vw;white-space:nowrap}aside span{opacity:.79;font:13px 'Microsoft YaHei',sans-serif}button:hover{color:#ebb881}@media(max-width:620px){aside span{display:none}aside{font-size:14px;gap:4px;padding:7px}}@media(max-width:325px){aside strong{display:none}}</style>
+<style>.tryagain{display:block;color:#ffdd93;text-align:center;padding:1em}aside a{font-size:14px;color:#edce9c;text-underline-offset:4px}@media(max-width:620px){aside strong{display:none}}</style><div id="status">入青丘，望英水…</div><canvas id="view"></canvas><aside hidden><a href="../">回南山</a><strong>松崖望英水</strong><span>左右拖动移机　点比例复位</span><button>16∶9</button><button>4∶3</button><button>9∶16</button><button>藏起</button></aside>
+<noscript><p style="position:fixed;inset:0;background:#f8f3e8;color:#182921;z-index:99;padding:2em">游览需要 JavaScript 和 WebGL 2，请在支持它们的浏览器中打开。</p></noscript><script>(async function(){
+'use strict';
+const spec={"main":false,"base":"../assets/","js":"overlook-87a894ec.js","parts":[{"name":"songya-c70faf87-01.bin","size":720000},{"name":"songya-c70faf87-02.bin","size":720000},{"name":"songya-c70faf87-03.bin","size":720000},{"name":"songya-c70faf87-04.bin","size":720000},{"name":"songya-c70faf87-05.bin","size":720000},{"name":"songya-c70faf87-06.bin","size":720000},{"name":"songya-c70faf87-07.bin","size":56597}]},caption=document.querySelector(spec.main?'#phase':'#status'),bar=document.querySelector('#inkLine i');
+function status(msg){caption.textContent=msg}
+function failure(msg){
+  status(msg);const restart=document.createElement('a');restart.textContent='重新打开';restart.href=location.href.split('#')[0]+location.hash;restart.addEventListener('click',e=>{e.preventDefault();location.reload()});
+  restart.className='tryagain';caption.append(restart)
+}
+if(!window.WebGL2RenderingContext||!window.DecompressionStream||!window.HTMLDialogElement||!HTMLDialogElement.prototype.showModal){failure('请用新版 Chrome、Edge 或 Safari 浏览器打开。');return}
+const check=document.createElement('canvas').getContext('webgl2');
+if(!check){failure('请开启浏览器硬件加速，或在电脑上打开。');return}
+check.getExtension('WEBGL_lose_context')?.loseContext();
+const parts=spec.parts,buffers=Array(parts.length),total=parts.reduce((n,f)=>n+f.size,0);
+let loaded=0,next=0,stopped=false;
+function refresh(){
+  let k=loaded/total;
+  if(bar)bar.style.transform='scaleX('+(.018+.472*k)+')';
+  status((spec.main?'载入山川':'载入青丘')+'　'+Math.round(k*100)+'%')
+}
+async function loadPiece(index){
+  const item=parts[index];for(let n=0;n<3;n++){
+    const c=new AbortController(),timer=setTimeout(()=>c.abort(),45000);
+    try{
+      const r=await fetch(spec.base+item.name,{signal:c.signal,cache:n?'reload':'default'});
+      if(!r.ok)throw Error('HTTP '+r.status);
+      const buf=await r.arrayBuffer();
+      if(buf.byteLength!==item.size)throw Error('incomplete');
+      buffers[index]=buf;loaded+=item.size;if(!stopped)refresh();return
+    }catch(err){
+      if(n===2)throw err;
+      await new Promise(resolve=>setTimeout(resolve,700*(n+1)))
+    }finally{clearTimeout(timer)}
+  }
+}
+async function worker(){while(!stopped&&next<parts.length)await loadPiece(next++)}
+try{
+  refresh();await Promise.all(Array.from({length:5},worker));
+  status('展卷');const data=new Blob(buffers);buffers.length=0;
+  let pack=await new Response(data.stream().pipeThrough(new DecompressionStream('gzip'))).json();
+  for(const key of (spec.main?['RANGES','CLOUD','INK','TIMBER','SHRUBS']:['APP_DATA'])){
+    if(!pack[key])throw Error('Missing asset');window[key]=pack[key]
+  }
+  pack=null;
+  if(bar){bar.parentElement.style.background='linear-gradient(to right,#92361e 50%,#b8aa915e 50%)';bar.style.width='50%';bar.style.marginLeft='50%';bar.style.transform='scaleX(.02)'}
+  status(spec.main?'调墨':'入青丘，望英水…');
+  const app=document.createElement('script');app.src=spec.base+spec.js;
+  await new Promise((ok,bad)=>{app.onload=ok;app.onerror=bad;document.body.appendChild(app)})
+}catch(e){stopped=true;failure('山卷未载完，请检查网络再试。');console.error(e)}
+})();</script></body></html>
